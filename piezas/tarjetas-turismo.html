@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Tarjetas — Un país que cambia · Turismo: las playas que se quedaron esperando</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,500&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    color-scheme: light dark;
+    --page-bg:#F5F1E8;
+    --page-ink:#162E44;
+    --page-soft:#444444;
+    --page-muted:#6B6B66;
+    --page-line:#D8D2C4;
+    --gold:#C89933;
+    --gold-text:#9A7414;
+    --btn-bg:#162E44;
+    --btn-ink:#FFFFFF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --page-bg:#131A21;
+      --page-ink:#F0EBDD;
+      --page-soft:#CFC9BB;
+      --page-muted:#A39E90;
+      --page-line:#3A4149;
+      --gold:#C89933;
+      --gold-text:#D9A93F;
+      --btn-bg:#F0EBDD;
+      --btn-ink:#162E44;
+    }
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--page-bg);
+    color:var(--page-ink);
+    font-family:"Archivo", system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  main{
+    max-width:640px;
+    margin:0 auto;
+    padding:32px 16px 56px;
+  }
+  /* ============ PRESENTACIÓN DE LA PÁGINA ============ */
+  .pag-kicker{ font-size:11px; letter-spacing:.18em; font-weight:600; color:var(--page-muted); text-transform:uppercase; }
+  .pag-kicker::after{ content:""; display:block; width:36px; height:1px; background:var(--gold); margin-top:12px; }
+  h1.pag-titulo{ margin:16px 0 0; font-family:"Newsreader", Georgia, serif; font-size:32px; line-height:1.08; font-weight:500; color:var(--page-ink); letter-spacing:-.01em; }
+  h1.pag-titulo em{ font-style:italic; color:var(--gold-text); }
+  .pag-lede{ margin:12px 0 0; font-size:15.5px; line-height:1.6; color:var(--page-soft); }
+  .btn-todo{ appearance:none; cursor:pointer; width:100%; margin-top:26px; min-height:50px; padding:13px 18px; font-family:inherit; font-size:15px; font-weight:700; line-height:1.25; background:var(--gold); color:#162E44; border:1px solid var(--gold); border-radius:6px; }
+  .btn-todo:active{ background:#A87F22; }
+  .btn-todo[disabled]{ opacity:.6; cursor:wait; }
+  .pieza{ margin-top:40px; }
+  .pieza-cab{ display:flex; align-items:baseline; gap:12px; border-top:1px solid var(--page-ink); padding-top:16px; margin-bottom:18px; }
+  .pieza-num{ font-family:"Newsreader", Georgia, serif; font-style:italic; font-size:17px; color:var(--gold-text); flex:0 0 auto; }
+  .pieza-nombre{ font-family:"Newsreader", Georgia, serif; font-size:21px; font-weight:500; color:var(--page-ink); line-height:1.25; }
+  .nota-final{ margin-top:36px; border-top:1px solid var(--page-line); padding-top:16px; font-size:13.5px; line-height:1.65; color:var(--page-muted); }
+  @media (max-width:420px){ h1.pag-titulo{ font-size:28px; } }
+  .dl-row{ margin-top:16px; }
+  .dl-btn{
+    appearance:none;
+    width:100%;
+    min-height:50px;
+    padding:13px 18px;
+    border:1px solid var(--btn-bg);
+    border-radius:6px;
+    background:var(--btn-bg);
+    color:var(--btn-ink);
+    font-family:"Archivo", sans-serif;
+    font-size:15px;
+    font-weight:600;
+    line-height:1.25;
+    cursor:pointer;
+  }
+  .dl-btn:active{ opacity:.85; }
+  .dl-btn[disabled]{ opacity:.6; cursor:wait; }
+
+  /* ============ TARJETA BASE (cuadrada, para WhatsApp) ============ */
+  .card{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    overflow:hidden;
+    container-type:inline-size;
+    border-radius:6px;
+    box-shadow:0 10px 34px rgba(10,35,48,.22);
+    font-family:"Archivo", sans-serif;
+  }
+  .card .inner{
+    position:absolute; inset:0;
+    padding:3.2cqi 5.4cqi 12.5cqi;
+    display:flex; flex-direction:column;
+  }
+  .brand{
+    position:absolute;
+    right:5.2cqi; bottom:3.6cqi;
+    font-family:"Archivo", sans-serif;
+    font-weight:800;
+    font-size:2.55cqi;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    opacity:.92;
+  }
+  .kicker{
+    font-size:2.3cqi;
+    font-weight:800;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .hook{
+    font-family:"Newsreader", serif;
+    font-weight:800;
+    line-height:1.05;
+    margin:.7cqi 0 0;
+  }
+  .sub{
+    font-family:"Newsreader", serif;
+    font-style:italic;
+    font-weight:500;
+    line-height:1.22;
+    margin:1.1cqi 0 0;
+  }
+  .story{
+    font-size:2.15cqi;
+    line-height:1.27;
+    font-weight:500;
+    margin:1.1cqi 0 0;
+  }
+  .chart-title{
+    font-size:2.7cqi;
+    font-weight:700;
+    letter-spacing:.02em;
+    margin:0 0 .8cqi;
+  }
+  .chart-note{
+    font-size:2.08cqi;
+    line-height:1.3;
+    opacity:.85;
+    margin:.6cqi 0 0;
+  }
+  .chartbox svg{ display:block; width:100%; margin:0 auto; }
+  .moment{
+    margin-top:1.1cqi;
+    border-radius:2cqi;
+    padding:1.1cqi 2.2cqi;
+    font-family:"Newsreader", serif;
+    font-weight:700;
+    font-size:2.45cqi;
+    line-height:1.22;
+  }
+  .bignum{
+    margin-top:1.1cqi;
+    border-radius:2.6cqi;
+    padding:1.2cqi 2.6cqi;
+    text-align:center;
+  }
+  .bignum b{
+    display:block;
+    font-size:8.2cqi;
+    font-weight:800;
+    line-height:1;
+    letter-spacing:-.01em;
+  }
+  .bignum span{
+    display:block;
+    margin-top:.7cqi;
+    font-size:2.6cqi;
+    line-height:1.3;
+    font-weight:600;
+  }
+  .linkline{
+    display:flex; align-items:flex-start; gap:2cqi;
+    font-size:2.05cqi;
+    line-height:1.3;
+    font-weight:600;
+    margin-top:auto;
+    padding-top:1.1cqi;
+  }
+  .linkline .arr{ font-weight:800; flex:none; }
+  .src{
+    font-size:1.8cqi;
+    line-height:1.3;
+    opacity:.75;
+    margin-top:.8cqi;
+    padding-right:36cqi;
+  }
+  .fromline{
+    margin-top:1.2cqi;
+    border-radius:0 1.8cqi 1.8cqi 0;
+    padding:1cqi 2.2cqi;
+    line-height:1.3;
+    font-weight:600;
+  }
+
+  /* ============ PORTADA ============ */
+  .portada{ background:#FFFDF8; color:#0B2E3F; }
+  .portada .inner{ justify-content:flex-start; padding-bottom:4.5cqi; }
+  .portada .serie{
+    font-size:3cqi; font-weight:800; letter-spacing:.24em; text-transform:uppercase;
+    color:#074461;
+    background:none;
+    align-self:flex-start;
+    padding:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .portada .capsule{
+    margin-top:1.6cqi;
+    background:rgba(255,255,255,.88);
+    border-radius:3.4cqi;
+    box-shadow:0 1.2cqi 4cqi rgba(7,68,97,.14);
+    padding:2.3cqi 4.4cqi;
+  }
+  .portada h1{
+    font-family:"Newsreader", serif;
+    font-weight:800;
+    font-size:7.5cqi;
+    line-height:1.05;
+    margin:0;
+    color:#0B2E3F;
+  }
+  .portada .question{
+    margin-top:22cqi;
+    background:rgba(255,255,255,.88);
+    border-radius:3.4cqi;
+    box-shadow:0 1.2cqi 4cqi rgba(7,68,97,.14);
+    padding:2.2cqi 4.4cqi;
+    font-family:"Newsreader", serif;
+    font-style:italic;
+    font-size:4.15cqi;
+    line-height:1.26;
+    color:#074461;
+  }
+  .portada .playa-bg{
+    position:absolute; inset:0;
+    background:url("assets/capitolio-original.png") 50% 42% / cover no-repeat;
+    pointer-events:none;
+  }
+  .portada .inner{ z-index:1; }
+  .portada .brand{
+    color:#FFFFFF;
+    background:none;
+    padding:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .portada .dots{ position:absolute; left:0; right:0; bottom:0; height:2.2cqi; display:flex; }
+  .portada .dots i{ flex:1; }
+  .portada .dots i:nth-child(1){ background:#074461; }
+  .portada .dots i:nth-child(2){ background:#199ED9; }
+  .portada .dots i:nth-child(3){ background:#FDD503; }
+
+  /* ============ TARJETA 1 · LA CAÍDA EN CIFRAS (azul profundo, paleta historia 5) ============ */
+  .card-1{
+    background:linear-gradient(180deg,#0A5A82 0%, #074461 52%, #04293D 100%);
+    color:#EAF6FB;
+  }
+  .card-1 .kicker{ color:#FDD503; }
+  .card-1 .hook{ color:#FFFFFF; font-size:6cqi; }
+  .card-1 .sub{ color:#BFE3F2; font-size:2.3cqi; }
+  .card-1 .story{ color:#D9EEF7; }
+  .card-1 .chartbox{
+    margin-top:2cqi;
+    background:#EAF6FB;
+    border:0.45cqi dashed rgba(7,68,97,.5);
+    border-radius:2.6cqi;
+    padding:1.6cqi 3cqi 1.5cqi;
+    flex:1;
+    display:flex; flex-direction:column; justify-content:space-evenly;
+  }
+  .card-1 .chartbox svg{ width:100%; }
+  .card-1 .chart-title{ color:#074461; }
+  .card-1 .chart-note{ color:#3D5A68; font-size:2.25cqi; }
+  .card-1 .moment{ background:rgba(253,213,3,.16); color:#FDEFA7; font-size:2.65cqi; padding:1.8cqi 3cqi; margin-top:2.2cqi; }
+  .card-1 .linkline{ color:#BFE3F2; }
+  .card-1 .src{ color:#BFE3F2; }
+  .card-1 .brand{ color:#BFE3F2; }
+
+  /* ============ TARJETA 2 · LOS QUE SÍ VIENEN (clara, paleta historia 5) ============ */
+  .card-2{
+    background:linear-gradient(180deg,#FFFFFF 0%, #EAF6FB 58%, #CFE9F5 100%);
+    color:#0B2E3F;
+  }
+  .card-2 .kicker{ color:#0A5A82; }
+  .card-2 .hook{ color:#074461; font-size:5.3cqi; }
+  .card-2 .sub{ color:#3D5A68; font-size:2.3cqi; }
+  .card-2 .story{ color:#274b5c; }
+  .card-2 .fromline{
+    background:rgba(253,213,3,.28);
+    border-left:1.1cqi solid #E3B700;
+    font-size:2.4cqi; color:#074461;
+    margin-top:1.8cqi; padding:1.4cqi 2.6cqi;
+  }
+  .card-2 .chartbox{
+    margin-top:1.7cqi;
+    background:rgba(255,255,255,.85);
+    border:0.45cqi dashed rgba(7,68,97,.45);
+    border-radius:2.6cqi;
+    padding:1.5cqi 3cqi 1.4cqi;
+  }
+  .card-2 .chart-title{ color:#074461; }
+  .card-2 .chart-note{ color:#3D5A68; }
+  .card-2 .pastilla{
+    margin-top:1.7cqi;
+    background:#074461;
+    color:#EAF6FB;
+    border-radius:2.6cqi;
+    padding:1.8cqi 3cqi;
+    text-align:left;
+  }
+  .card-2 .pastilla .past-text{
+    margin:0;
+    font-family:"Newsreader", serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:2.5cqi;
+    line-height:1.3;
+    color:#EAF6FB;
+  }
+  .card-2 .pastilla b{
+    display:block;
+    margin-top:1.1cqi;
+    font-size:7.2cqi;
+    font-weight:800;
+    line-height:1;
+    letter-spacing:-.01em;
+    color:#FDD503;
+  }
+  .card-2 .pastilla span{
+    display:block;
+    margin-top:.7cqi;
+    font-size:2.45cqi;
+    line-height:1.3;
+    font-weight:600;
+    color:#EAF6FB;
+  }
+  .card-2 .linkline{ color:#074461; font-size:2.25cqi; }
+  .card-2 .src{ color:#3D5A68; }
+  .card-2 .brand{ color:#3D5A68; }
+
+  /* ============ TARJETA 3 · LA META QUE NO SE CUMPLIÓ (azul medio, paleta historia 5) ============ */
+  .card-3{
+    background:linear-gradient(165deg,#0A5A82 0%, #074461 60%, #05334B 100%);
+    color:#EAF6FB;
+  }
+  .card-3 .kicker{ color:#FDD503; }
+  .card-3 .hook{ color:#FFFFFF; font-size:5.6cqi; }
+  .card-3 .sub{ color:#BFE3F2; font-size:2.65cqi; margin-top:1.6cqi; }
+  .card-3 .story{ color:#D9EEF7; }
+  .card-3 .fromline{
+    background:rgba(255,255,255,.10);
+    border-left:1.1cqi solid #FDD503;
+    font-size:2.2cqi; color:#EAF6FB;
+  }
+  .card-3 .chartbox{
+    margin-top:2cqi;
+    background:rgba(255,255,255,.94);
+    border:0.45cqi dashed rgba(7,68,97,.45);
+    border-radius:2.6cqi;
+    padding:1.6cqi 2.8cqi 1.5cqi;
+    flex:1;
+    display:flex; flex-direction:column; justify-content:space-evenly;
+  }
+  .card-3 .chart-title{ color:#074461; }
+  .card-3 .chart-note{ color:#3D5A68; }
+  .card-3 .goalbar{ flex:none; }
+  .card-3 .grow{ display:flex; align-items:center; gap:2cqi; margin-top:1cqi; }
+  .card-3 .glabel{ flex:none; width:21cqi; font-size:2.15cqi; font-weight:700; line-height:1.2; color:#3D5A68; }
+  .card-3 .gtrack{ flex:1; height:3.9cqi; border-radius:1cqi; background:rgba(7,68,97,.10); overflow:hidden; }
+  .card-3 .gfill{ height:100%; border-radius:1cqi; }
+  .card-3 .gfill-meta{ width:100%; background:repeating-linear-gradient(45deg,#F2C230 0 2cqi,#FDD503 2cqi 4cqi); }
+  .card-3 .gfill-real{ width:73%; background:#074461; }
+  .card-3 .gval{ flex:none; width:11cqi; font-size:2.55cqi; font-weight:800; color:#074461; }
+  .card-3 .chain{ display:flex; align-items:stretch; gap:1.4cqi; margin-top:.4cqi; }
+  .card-3 .step{
+    flex:1;
+    background:#EAF6FB;
+    border-radius:1.6cqi;
+    padding:1.4cqi;
+    text-align:center;
+  }
+  .card-3 .step .ic{ display:block; margin:0 auto; width:5.6cqi; height:5.6cqi; }
+  .card-3 .step .st{ display:block; margin-top:.6cqi; font-size:2.2cqi; font-weight:800; line-height:1.2; color:#074461; }
+  .card-3 .step .sd{ display:block; margin-top:.35cqi; font-size:2.05cqi; line-height:1.22; color:#3D5A68; }
+  .card-3 .carr{ align-self:center; flex:none; font-size:3cqi; font-weight:800; color:#199ED9; }
+  .card-3 .remate{
+    margin-top:1.1cqi;
+    font-family:"Newsreader", serif;
+    font-weight:700;
+    font-size:2.45cqi;
+    line-height:1.22;
+    color:#FDEFA7;
+  }
+  .card-3 .pastilla{
+    margin-top:1.6cqi;
+    background:#FDD503;
+    color:#074461;
+    border-radius:2cqi;
+    padding:1.8cqi 3cqi;
+    font-size:2.3cqi;
+    line-height:1.35;
+    font-weight:600;
+  }
+  .card-3 .src{ color:#BFE3F2; }
+  .card-3 .brand{ color:#BFE3F2; }
+
+  /* ============ CIERRE ============ */
+  .cierre{ background:#FFFDF8; color:#0B2E3F; }
+  .cierre .inner{ padding-top:4.2cqi; padding-bottom:3.4cqi; z-index:1; }
+  .cierre .playa-bg{
+    position:absolute; inset:0;
+    background:url("assets/playa-original.png") 50% 50% / cover no-repeat;
+    pointer-events:none;
+  }
+  .cierre .capsule{
+    margin-top:0;
+    background:rgba(255,255,255,.9);
+    border-radius:3.4cqi;
+    box-shadow:0 1.2cqi 4cqi rgba(7,68,97,.14);
+    padding:2.4cqi 4.2cqi;
+  }
+  .cierre .hook2{
+    font-family:"Newsreader", serif;
+    font-weight:800;
+    font-size:5.1cqi;
+    line-height:1.14;
+    margin:0;
+  }
+  .cierre .hook2 .a{ color:#074461; }
+  .cierre .hook2 .b{ color:#E3B700; }
+  .cierre .thanks{
+    margin-top:2.6cqi;
+    background:rgba(255,255,255,.85);
+    border-radius:2.6cqi;
+    box-shadow:0 1cqi 3cqi rgba(7,68,97,.10);
+    padding:1.6cqi 3.2cqi;
+    font-family:"Newsreader", serif;
+    font-style:italic;
+    font-size:3.2cqi;
+    line-height:1.35;
+    color:#3D5A68;
+  }
+  .cierre .links{ margin-top:2.6cqi; display:flex; flex-direction:row; gap:1.8cqi; }
+  .cierre .links .linkbox{ flex:1 1 0; min-width:0; }
+  .cierre .linkbox{
+    border-radius:3cqi;
+    padding:1.9cqi 2.8cqi;
+    text-decoration:none;
+    display:block;
+  }
+  .cierre .linkbox .lt{ font-size:2.55cqi; font-weight:800; letter-spacing:.16em; text-transform:uppercase; line-height:1.3; }
+  .cierre .linkbox .ln{ font-family:"Newsreader", serif; font-weight:700; font-size:3.55cqi; line-height:1.18; margin-top:.7cqi; }
+  .cierre .linkbox .lu{ font-size:2.45cqi; line-height:1.35; margin-top:.7cqi; word-break:break-all; }
+  .cierre .lb-1{ background:#074461; color:#EAF6FB; }
+  .cierre .lb-1 .lu{ color:#BFE3F2; }
+  .cierre .lb-2{ background:rgba(234,246,251,.78); color:#074461; }
+  .cierre .lb-2 .lu{ color:#2E6E8E; }
+  .cierre .srccapsule{
+    margin-top:2.6cqi;
+    background:#EAF6FB;
+    border-radius:3cqi;
+    padding:1.7cqi 3.2cqi;
+    font-size:2.3cqi;
+    line-height:1.4;
+    color:#074461;
+    text-align:center;
+  }
+  .cierre .brand{ color:#0B2E3F; }
+  .cierre .dots{ position:absolute; left:0; right:0; bottom:0; height:2.2cqi; display:flex; }
+  .cierre .dots i{ flex:1; }
+  .cierre .dots i:nth-child(1){ background:#074461; }
+  .cierre .dots i:nth-child(2){ background:#199ED9; }
+  .cierre .dots i:nth-child(3){ background:#FDD503; }
+</style>
+</head>
+<body>
+<main>
+
+  <span class="pag-kicker">El turismo en Cuba, con cifras</span>
+  <h1 class="pag-titulo">Las <em>cinco tarjetas</em>, para descargar</h1>
+  <p class="pag-lede">Aquí están las cinco imágenes de la serie, tal como quedaron: primero la portada que las introduce, después las tres tarjetas de datos y al final la de cierre, que concluye la serie e invita a seguir explorando el proyecto. Debajo de cada una tienes su botón para bajarla en PNG, lista para publicar.</p>
+  <button class="btn-todo" id="btn-todo" type="button">Descargar las cinco imágenes</button>
+
+  <!-- ================= PORTADA ================= -->
+  <section class="pieza">
+    <div class="pieza-cab"><span class="pieza-num">Portada</span><span class="pieza-nombre">El turismo en Cuba, con cifras — la que introduce a las tarjetas</span></div>
+    <div class="card portada" id="card-portada">
+      <div class="playa-bg" role="img" aria-label="Foto del Capitolio de La Habana con un almendrón turquesa delante"></div>
+      <div class="inner">
+        <div class="serie">Serie · Un país que cambia</div>
+        <div class="capsule">
+          <h1>El turismo en Cuba, <span style="color:#E3B700">con cifras</span></h1>
+        </div>
+        <div class="question">De 4.6M de turistas en 2018 a <span style="color:#ED193F">2.2</span> millones de turistas en 2024. Cuba perdió casi la mitad de sus visitantes. ¿Qué pasó?</div>
+        <div class="brand">Un país que cambia</div>
+      </div>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="dl-row"><button class="dl-btn" data-target="card-portada" data-name="portada-turismo">Descargar portada (PNG)</button></div>
+  </section>
+
+  <!-- ================= TARJETA 1 · LA CAÍDA EN CIFRAS ================= -->
+  <section class="pieza">
+    <div class="pieza-cab"><span class="pieza-num">Tarjeta 1</span><span class="pieza-nombre">La caída en cifras — de cada diez que venían, no vino ni la mitad</span></div>
+    <div class="card card-1" id="card-1">
+      <div class="inner">
+        <div class="kicker">Tarjeta 1 · Turismo · La caída</div>
+        <h2 class="hook">De cada diez que venían, no vino ni la mitad.</h2>
+
+        <div class="chartbox">
+          <p class="chart-title">Visitantes internacionales (en millones)</p>
+          <svg viewBox="0 0 360 108" width="100%" role="img" aria-label="Gráfico de área: 4,6 millones de visitantes en 2018, 4,2 en 2019, 1,6 en 2022, 2,4 en 2023 y 2,2 en 2024. Se omiten 2020 y 2021, los años de la pandemia">
+            <path d="M38,19 L110,25 L182,64 L254,52 L326,55 L326,88 L38,88 Z" fill="#199ED9" opacity="0.18"/>
+            <line x1="30" y1="88" x2="334" y2="88" stroke="#8FB6C6" stroke-width="1.5"/>
+            <path d="M38,19 L110,25 L182,64 L254,52 L326,55" fill="none" stroke="#074461" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="38" cy="19" r="5" fill="#074461"/>
+            <circle cx="110" cy="25" r="4" fill="#074461"/>
+            <circle cx="182" cy="64" r="4" fill="#074461"/>
+            <circle cx="254" cy="52" r="4" fill="#074461"/>
+            <circle cx="326" cy="55" r="6.5" fill="#ED193F" stroke="#EAF6FB" stroke-width="2"/>
+            <text x="38" y="10" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#074461">4,6</text>
+            <text x="110" y="16" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#074461">4,2</text>
+            <text x="182" y="55" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#074461">1,6</text>
+            <text x="254" y="43" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#074461">2,4</text>
+            <text x="322" y="44" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#ED193F">2,2</text>
+            <text x="38" y="103" text-anchor="middle" font-family="Archivo" font-size="11.5" fill="#3D5A68">2018</text>
+            <text x="110" y="103" text-anchor="middle" font-family="Archivo" font-size="11.5" fill="#3D5A68">2019</text>
+            <text x="182" y="103" text-anchor="middle" font-family="Archivo" font-size="11.5" fill="#3D5A68">2022</text>
+            <text x="254" y="103" text-anchor="middle" font-family="Archivo" font-size="11.5" fill="#3D5A68">2023</text>
+            <text x="326" y="103" text-anchor="middle" font-family="Archivo" font-size="11.5" fill="#3D5A68">2024</text>
+          </svg>
+        </div>
+
+        <div class="moment">Se omiten 2020 y 2021, los años del cierre por la pandemia. Tras el fondo de 2022, subió en 2023… y volvió a caer en 2024. −48 % de visitantes en 2024 frente a 2019.</div>
+
+        <div class="brand">Un país que cambia</div>
+      </div>
+    </div>
+    <div class="dl-row"><button class="dl-btn" data-target="card-1" data-name="tarjeta-1-turismo-caida">Descargar tarjeta 1 (PNG)</button></div>
+  </section>
+
+  <!-- ================= TARJETA 2 · LOS QUE SÍ VIENEN ================= -->
+  <section class="pieza">
+    <div class="pieza-cab"><span class="pieza-num">Tarjeta 2</span><span class="pieza-nombre">Los que sí vienen — pocos llegan, y de pocos lugares</span></div>
+    <div class="card card-2" id="card-2">
+      <div class="inner">
+        <div class="kicker">Tarjeta 2 · Turismo · Los que sí vienen</div>
+        <h2 class="hook">Pocos llegan, y de pocos lugares.</h2>
+
+        <div class="fromline">casi 4 vinieron de Canadá (39 %) y 6 del resto del mundo junto (61 %). Si ese mercado tropieza, lo siente todo el país.</div>
+
+        <div class="chartbox">
+          <p class="chart-title">De cada 10 visitantes de 2024…</p>
+          <svg id="canada" viewBox="0 0 400 86" width="100%" role="img" aria-label="Diez figuras de visitantes: cuatro en rojo representan a Canadá, el 39 por ciento del total; seis en azul pálido representan al resto del mundo, el 61 por ciento"></svg>
+        </div>
+
+        <div class="pastilla">
+          <p class="past-text">Entre quienes dejaron de venir están los propios cubanos que viven fuera: quien se fue no siempre regresa, ni siquiera de visita.</p>
+          <b>−17,8 %</b>
+          <span>cayeron las visitas de cubanos residentes en el exterior</span>
+        </div>
+
+        <div class="brand">Un país que cambia</div>
+      </div>
+    </div>
+    <div class="dl-row"><button class="dl-btn" data-target="card-2" data-name="tarjeta-2-turismo-canada">Descargar tarjeta 2 (PNG)</button></div>
+  </section>
+
+  <!-- ================= TARJETA 3 · LA META QUE NO SE CUMPLIÓ ================= -->
+  <section class="pieza">
+    <div class="pieza-cab"><span class="pieza-num">Tarjeta 3</span><span class="pieza-nombre">La meta que no se cumplió — lo que se pierde con cada avión vacío</span></div>
+    <div class="card card-3" id="card-3">
+      <div class="inner">
+        <div class="kicker">Tarjeta 3 · Turismo · La meta que no se cumplió</div>
+        <h2 class="hook">Lo que se pierde con cada avión vacío</h2>
+
+        <div class="chartbox goalbar">
+          <p class="chart-title">La meta que no se cumplió (millones, 2024)</p>
+          <div class="grow">
+            <div class="glabel">Meta oficial</div>
+            <div class="gtrack"><div class="gfill gfill-meta"></div></div>
+            <div class="gval">≈3,0</div>
+          </div>
+          <div class="grow">
+            <div class="glabel">Llegaron</div>
+            <div class="gtrack"><div class="gfill gfill-real"></div></div>
+            <div class="gval">2,2</div>
+          </div>
+          <p class="chart-note">Faltaron unos 800.000 visitantes para la meta del año: más de un avión lleno tras otro que nunca aterrizó.</p>
+        </div>
+
+        <div class="pastilla">Un visitante que no llega no es solo una estadística de aeropuerto: el turismo reparte sus ingresos entre miles de manos, y su caída se siente primero en los bolsillos más modestos.</div>
+
+        <div class="chartbox">
+          <div class="chain" role="img" aria-label="Cadena de afectados: la casa particular que no se alquila, el restaurante que no llena sus mesas, el taxista que hace menos viajes y la artesana que vende menos piezas">
+            <div class="step">
+              <svg class="ic" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z" fill="#074461"/></svg>
+              <span class="st">Casa particular</span>
+              <span class="sd">no se alquila esa semana</span>
+            </div>
+            <div class="carr">→</div>
+            <div class="step">
+              <svg class="ic" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v7a2 2 0 0 0 2 2v11h2V11a2 2 0 0 0 2-2V2h-2v5H10V2H8v5H7V2H7zm10 0c-1.7 0-3 2.2-3 5 0 2.5 1.1 4 3 4v11h2V2h-2z" fill="#074461" transform="scale(0.92) translate(1,1)"/></svg>
+              <span class="st">Restaurante</span>
+              <span class="sd">no llena sus mesas</span>
+            </div>
+            <div class="carr">→</div>
+            <div class="step">
+              <svg class="ic" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11m-14 0h14a2 2 0 0 1 2 2v5h-2.2M5 11a2 2 0 0 0-2 2v5h2.2m0 0a2.3 2.3 0 1 0 4.6 0m-4.6 0h4.6m4 0a2.3 2.3 0 1 0 4.6 0m-4.6 0h4.6m-9.2 0h4.6" fill="none" stroke="#074461" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="st">Taxista</span>
+              <span class="sd">hace menos viajes</span>
+            </div>
+            <div class="carr">→</div>
+            <div class="step">
+              <svg class="ic" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8 1 5.4L12 14.4 7.1 16.9l1-5.4L4.2 7.7l5.4-.8z" fill="#074461"/></svg>
+              <span class="st">Artesana</span>
+              <span class="sd">vende menos piezas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand">Un país que cambia</div>
+      </div>
+    </div>
+    <div class="dl-row"><button class="dl-btn" data-target="card-3" data-name="tarjeta-3-turismo-cubanos">Descargar tarjeta 3 (PNG)</button></div>
+  </section>
+
+  <!-- ================= CIERRE ================= -->
+  <section class="pieza">
+    <div class="pieza-cab"><span class="pieza-num">Tarjeta 4 · Cierre</span><span class="pieza-nombre">Para concluir — lo que queda de la serie y a dónde seguir</span></div>
+    <div class="card cierre" id="card-cierre">
+      <div class="playa-bg" role="img" aria-label="Foto de una playa con un velero de vela de colores en la orilla"></div>
+      <div class="inner">
+        <div class="capsule">
+          <p class="hook2"><span class="a">Detrás de cada visitante que no llegó,</span> <span class="b">hay un negocio esperando.</span></p>
+        </div>
+        <p class="thanks">Gracias por llegar hasta aquí. La historia no termina en estas tarjetas.</p>
+        <div class="links">
+          <a class="linkbox lb-1" href="https://muse.ai/s/web-interactiva-nacimientos-y-1d34de53-xrw6xexzxc4xgxxbx0/xyiM7cVTSKi9u1B6VUaIkWev0QaCLCnDWyjB-PNi0cU" target="_blank" rel="noopener">
+            <div class="lt">Sigue en la web interactiva</div>
+            <div class="ln">Los que no nacen y los que envejecen — Historia 2</div>
+            <div class="lu">muse.ai/s/web-interactiva-nacimientos…</div>
+          </a>
+          <a class="linkbox lb-2" href="https://github.com/Dagmaryy/Un-pais-que-cambia" target="_blank" rel="noopener">
+            <div class="lt">La serie completa</div>
+            <div class="ln">Un país que cambia — las 5 historias</div>
+            <div class="lu">github.com/Dagmaryy/Un-pais-que-cambia</div>
+          </a>
+        </div>
+        <div class="srccapsule">Fuentes de estas tarjetas: ONEI · Estadísticas de turismo y llegada de visitantes internacionales (2018–2024), vía agencia EFE · Ministerio de Turismo, mercados emisores 2024</div>
+        <div class="brand">Un país que cambia</div>
+      </div>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="dl-row"><button class="dl-btn" data-target="card-cierre" data-name="cierre-turismo">Descargar cierre (PNG)</button></div>
+  </section>
+
+  <p class="nota-final">Cada imagen se descarga cuadrada, lista para los estados y las publicaciones. Si alguna descarga falla en tu teléfono, mantén esa imagen en pantalla y hazle captura: se ve igual.</p>
+
+</main>
+<script>
+  (function () {
+    var svg = document.getElementById('canada');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var PERSON = 'M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z';
+    for (var i = 0; i < 10; i++) {
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', PERSON);
+      p.setAttribute('transform', 'translate(' + (18 + i * 37) + ',4) scale(1.5)');
+      if (i < 4) {
+        p.setAttribute('fill', '#ED193F');
+      } else {
+        p.setAttribute('fill', '#074461');
+        p.setAttribute('fill-opacity', '0.22');
+      }
+      svg.appendChild(p);
+    }
+    function label(x, anchor, color, text) {
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', x);
+      t.setAttribute('y', 66);
+      t.setAttribute('text-anchor', anchor);
+      t.setAttribute('font-family', 'Archivo');
+      t.setAttribute('font-weight', '800');
+      t.setAttribute('font-size', '13.5');
+      t.setAttribute('fill', color);
+      t.textContent = text;
+      svg.appendChild(t);
+    }
+    label(18, 'start', '#ED193F', 'Canadá · 39 %');
+    label(382, 'end', '#3D5A68', 'Resto del mundo · 61 %');
+  })();
+
+  function downloadCard(btn) {
+    var node = document.getElementById(btn.getAttribute('data-target'));
+    if (!node || typeof html2canvas === 'undefined') return Promise.resolve();
+    return html2canvas(node, { scale: 3, backgroundColor: null, useCORS: true }).then(function (canvas) {
+      var a = document.createElement('a');
+      a.download = btn.getAttribute('data-name') + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }).catch(function () {});
+  }
+
+  document.querySelectorAll('.dl-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (typeof html2canvas === 'undefined') return;
+      var original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Generando…';
+      downloadCard(btn).then(function () {
+        btn.disabled = false;
+        btn.textContent = original;
+      });
+    });
+  });
+
+  var btnTodo = document.getElementById('btn-todo');
+  if (btnTodo) {
+    btnTodo.addEventListener('click', function () {
+      if (typeof html2canvas === 'undefined') return;
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.dl-btn'));
+      var original = btnTodo.textContent;
+      btnTodo.disabled = true;
+      var chain = Promise.resolve();
+      btns.forEach(function (btn, i) {
+        chain = chain.then(function () {
+          btnTodo.textContent = 'Generando ' + (i + 1) + ' de ' + btns.length + '…';
+          return downloadCard(btn).then(function () {
+            return new Promise(function (res) { setTimeout(res, 450); });
+          });
+        });
+      });
+      chain.then(function () {
+        btnTodo.disabled = false;
+        btnTodo.textContent = original;
+      });
+    });
+  }
+</script>
+</body>
+</html>

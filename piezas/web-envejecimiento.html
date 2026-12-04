@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Los que no nacen y los que envejecen — Un país que cambia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root{
+        /* Paleta de la historia 2 · El Sabio (Un país que cambia):
+           ciruela #472C3B, terracota #A43C2F, amarillo pálido #F5EDBB, crema #F8F3E2 */
+        --bg:#FCFAF3; --surface:#FFFFFF; --surface2:#F8F3E2;
+        --ink:#2E2129; --ink-soft:#6E5A64;
+        --blue:#472C3B; --blue-deep:#382230; --gold:#A43C2F; --gold-soft:#F5EDBB;
+        --line:#E4DCC4; --line-soft:#EFE8D2;
+        /* La bola de defunciones va en terracota, no en ciruela: el ciruela
+           (#472C3B) se confundía con la viga y los platillos de la balanza
+           y la bola parecía parte del armazón.
+           El terracota se distingue de la balanza y de la bola verde de
+           nacimientos en ambos modos. */
+        --deaths:#A43C2F; --births:#617834;
+        /* El armazón de la balanza (viga, cadenas, platillos, pie) lleva su
+           propio color de metal: un gris acero frío y limpio. Antes usaba
+           --ink-soft, un gris cálido pensado para texto, y sobre la figura
+           ese tono marrón grisáceo hacía que la balanza pareciera oxidada.
+           --metal-soft es el mismo acero aclarado, para el pie y la base. */
+        --metal:#44545F; --metal-soft:#C7D0D5;
+        /* Rampa del mapa: el primer escalón debe verse sobre la tarjeta blanca
+           también en los años bajos (2017: valores desde 17,7 %). Un amarillo
+           casi crema (#F5EDBB) se confundía con el fondo y la provincia parecía
+           no tener color asignado; por eso ramp1/ramp2 van más saturados. */
+        --ramp1:#E9CE6B; --ramp2:#DDA93F; --ramp3:#C2703E; --ramp4:#A43C2F; --ramp5:#472C3B;
+        --map-stroke:#FCFAF3;
+        --shadow:0 1px 2px rgba(71,44,59,.07),0 10px 30px rgba(71,44,59,.08);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#1D1319; --surface:#291B24; --surface2:#2F1F2A;
+          --ink:#F2ECDC; --ink-soft:#C2ACB6;
+          --blue:#DDB9C9; --blue-deep:#EFD3DF; --gold:#E58A73;
+          --gold-soft:#43331F;
+          --line:#453040; --line-soft:#382833;
+          --deaths:#E58A73; --births:#B9C95E;
+          /* Acero también en oscuro, en su versión clara para que la figura
+             se lea sobre la tarjeta oscura sin volverse cálida ni oxidada. */
+          --metal:#A9BCC5; --metal-soft:#5A6B74;
+          /* Rampa del mapa invertida respecto a la versión anterior: la
+             regla es la misma en claro y en oscuro — tono claro = menos %
+             de 60+ (juventud), tono oscuro = más % (vejez). Antes en oscuro
+             la rampa iba de oscuro a claro y las provincias más viejas se
+             veían las más claras: asignación incorrecta. */
+          --ramp1:#EBCB96; --ramp2:#D0835F; --ramp3:#B06A3B; --ramp4:#8F6535; --ramp5:#66414F;
+          --map-stroke:#1D1319;
+          --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+          color-scheme: dark;
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Newsreader", Georgia, serif; font-size:1.125rem; line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      .ui{ font-family:"Archivo", system-ui, sans-serif; }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 20px; }
+      a{ color:var(--blue); }
+
+      /* ---------- Hero ---------- */
+      .series{
+        font-family:"Archivo",sans-serif; font-size:.78rem; font-weight:600;
+        letter-spacing:.14em; text-transform:uppercase; color:var(--gold);
+        display:flex; align-items:center; gap:12px; padding-top:34px;
+      }
+      .series::after{ content:""; flex:1; height:1px; background:var(--line); }
+      h1{
+        font-size:clamp(2.3rem,6.2vw,3.9rem); line-height:1.04; font-weight:600;
+        margin:.45em 0 .3em; letter-spacing:-.01em; color:var(--ink);
+      }
+      h1 .azul{ color:var(--blue); } h1 .dorado{ color:var(--gold); }
+      .lede{ font-size:clamp(1.15rem,2.6vw,1.45rem); line-height:1.45; color:var(--ink-soft); max-width:44ch; margin:0 0 6px; }
+      .lede strong{ color:var(--ink); font-weight:600; }
+      .byline{ font-family:"Archivo",sans-serif; font-size:.85rem; color:var(--ink-soft); margin:14px 0 0; }
+      .hero-stats{
+        display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin:38px 0 8px;
+        border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+      }
+      .hero-stat{ padding:20px 18px 18px; }
+      .hero-stat + .hero-stat{ border-left:1px solid var(--line-soft); }
+      .hero-stat .num{ font-size:clamp(2rem,5vw,3rem); font-weight:600; line-height:1; color:var(--blue); font-variant-numeric:tabular-nums; }
+      .hero-stat.gold .num{ color:var(--gold); }
+      .hero-stat .lab{ font-family:"Archivo",sans-serif; font-size:.82rem; line-height:1.45; color:var(--ink-soft); margin-top:8px; }
+
+      /* ---------- Sections ---------- */
+      section{ padding:52px 0 8px; }
+      .sec-head{ max-width:62ch; }
+      h2{ font-size:clamp(1.7rem,4vw,2.4rem); font-weight:600; line-height:1.12; margin:0 0 10px; }
+      .sec-head p{ color:var(--ink-soft); margin:0; font-size:1.08rem; }
+      .card{
+        background:var(--surface); border:1px solid var(--line); border-radius:14px;
+        box-shadow:var(--shadow); padding:26px; margin-top:26px;
+      }
+      .src{ font-family:"Archivo",sans-serif; font-size:.76rem; color:var(--ink-soft); margin-top:14px; }
+
+      /* ---------- Balanza ---------- */
+      .mode-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+      .mode-btn{
+        font-family:"Archivo",sans-serif; font-size:.88rem; font-weight:600;
+        padding:9px 16px; border-radius:999px; border:1px solid var(--line);
+        background:var(--surface2); color:var(--ink-soft); cursor:pointer; min-height:2.5rem;
+      }
+      .mode-btn[aria-pressed="true"]{ background:var(--blue); border-color:var(--blue); color:#F8F3E2; }
+      @media (prefers-color-scheme: dark){ .mode-btn[aria-pressed="true"]{ color:#1D1319; } }
+      .balance-fig{ width:100%; height:auto; display:block; margin:6px auto 0; max-width:680px; }
+      .bal-readout{
+        display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:start;
+        max-width:680px; margin:2px auto 0; text-align:center;
+      }
+      .bal-side .n{ font-size:clamp(1.9rem,5vw,2.7rem); font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+      .bal-side.b .n{ color:var(--births); } .bal-side.d .n{ color:var(--deaths); }
+      .bal-side .t{ font-family:"Archivo",sans-serif; font-size:.85rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin-top:6px; }
+      .bal-side .s{ font-family:"Archivo",sans-serif; font-size:.8rem; color:var(--ink-soft); margin-top:3px; }
+      .bal-vs{ font-family:"Archivo",sans-serif; font-weight:700; color:var(--ink-soft); padding-top:12px; font-size:.9rem; }
+      .bal-verdict{
+        max-width:680px; margin:20px auto 0; text-align:center; font-size:1.12rem;
+        background:var(--surface2); border:1px solid var(--line-soft); border-radius:10px; padding:14px 18px;
+      }
+      .bal-verdict strong{ color:var(--blue); }
+      .balance-fig circle.ball{ cursor:grab; touch-action:none; outline:none; }
+      .balance-fig circle.ball:focus-visible{ stroke:var(--gold); stroke-width:3; }
+      /* Área táctil invisible de cada pelota: la pelota visible mide solo
+         24/32 unidades (≈13/18 px de radio en el móvil), muy por debajo del
+         mínimo táctil, y tocarla se resistía: el dedo fallaba el agarre y
+         la página se movía en su lugar. El círculo de agarre (r=52, sin
+         relleno visible) da un blanco amplio sin cambiar el tamaño de la
+         pelota que se ve. */
+      .balance-fig circle.ball-hit{ cursor:grab; touch-action:none; fill:transparent; pointer-events:all; }
+
+      /* ---------- Cuenta 2024 ---------- */
+      .flow{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:24px; }
+      .flow-step{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 14px; position:relative; }
+      .flow-step .k{ font-family:"Archivo",sans-serif; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); line-height:1.4; min-height:2.1em; }
+      .flow-step .v{ font-size:1.42rem; font-weight:600; margin-top:8px; font-variant-numeric:tabular-nums; line-height:1.1; }
+      .flow-step .v small{ font-size:.95rem; font-weight:500; }
+      .flow-step.plus .v{ color:var(--gold); } .flow-step.minus .v{ color:var(--blue); }
+      .flow-step.total{ background:var(--blue); border-color:var(--blue); }
+      /* Letras del mismo tono que las del botón activo «El año entero»
+         (#F8F3E2 sobre el ciruela en claro; #1D1319 en oscuro, igual que
+         ese botón): el tono dorado pálido anterior se perdía sobre la
+         ventana y el rótulo no se distinguía. */
+      .flow-step.total .k{ color:#F8F3E2; font-weight:700; } .flow-step.total .v{ color:#F8F3E2; }
+      @media (prefers-color-scheme: dark){ .flow-step.total .k, .flow-step.total .v{ color:#1D1319; } }
+      .flow-step:not(:last-child)::after{
+        content:"→"; position:absolute; right:-13px; top:50%; transform:translateY(-50%);
+        color:var(--gold); font-weight:700; z-index:1; font-family:"Archivo",sans-serif;
+      }
+      .flow-note{ font-family:"Archivo",sans-serif; font-size:.85rem; color:var(--ink-soft); margin-top:14px; }
+      .flow-note strong{ color:var(--ink); }
+
+      /* ---------- Mapa ---------- */
+      .year-row{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+      .year-big{ font-size:2rem; font-weight:600; color:var(--blue); font-variant-numeric:tabular-nums; min-width:3.2ch; }
+      input[type="range"]{ flex:1; min-width:180px; accent-color:var(--blue); height:2.25rem; cursor:pointer; }
+      .play-btn{
+        font-family:"Archivo",sans-serif; font-weight:600; font-size:.88rem;
+        border:1px solid var(--blue); color:var(--blue); background:transparent;
+        border-radius:999px; padding:9px 18px; cursor:pointer; min-height:2.5rem;
+      }
+      .play-btn:hover{ background:var(--surface2); }
+      .map-grid{ display:grid; grid-template-columns:1.9fr 1fr; gap:22px; margin-top:18px; align-items:start; }
+      .map-svg{ width:100%; height:auto; display:block; }
+      .map-svg path{ fill:var(--ramp1); stroke:var(--map-stroke); stroke-width:1.1; cursor:pointer; transition:fill .35s ease; }
+      .map-svg path:hover{ opacity:.85; }
+      .map-svg path.sel{ stroke:var(--gold); stroke-width:2.6; }
+      /* Durante el timelapse, el color de las provincias y las barras del
+         ranking se actualizan fotograma a fotograma por interpolación
+         entre años: las transiciones CSS sobran ahí (solo añadirían
+         retardo y un arrastre pastoso) y se apagan mientras dura la
+         reproducción. Al mover el año a mano vuelven a suavizar el salto. */
+      .playing .map-svg path{ transition:none; }
+      .playing .bar-row .fill{ transition:none; }
+      /* Las clases de la rampa deben ganar a ".map-svg path" (especificidad
+         0,1,1): con ".c1" a secas (0,1,0) perdían siempre, todas las
+         provincias quedaban en ramp1 y el mapa no cambiaba de color al
+         mover el año. Por eso van calificadas con el mismo prefijo. */
+      .map-svg path.c1{ fill:var(--ramp1); } .map-svg path.c2{ fill:var(--ramp2); } .map-svg path.c3{ fill:var(--ramp3); } .map-svg path.c4{ fill:var(--ramp4); } .map-svg path.c5{ fill:var(--ramp5); }
+      .legend{ display:flex; align-items:center; gap:8px; font-family:"Archivo",sans-serif; font-size:.75rem; color:var(--ink-soft); margin-top:10px; flex-wrap:wrap; }
+      .legend .bar{ flex:1; min-width:120px; height:10px; border-radius:5px;
+        background:linear-gradient(90deg,var(--ramp1),var(--ramp2),var(--ramp3),var(--ramp4),var(--ramp5)); }
+      .prov-detail{ background:var(--surface2); border:1px solid var(--line-soft); border-radius:12px; padding:20px; }
+      .prov-detail h3{ margin:0; font-size:1.45rem; font-weight:600; line-height:1.15; }
+      .prov-detail .big{ font-size:2.6rem; font-weight:600; color:var(--blue); line-height:1.05; margin:10px 0 2px; font-variant-numeric:tabular-nums; }
+      .prov-detail .big small{ font-size:1.1rem; color:var(--ink-soft); font-weight:500; }
+      .prov-detail dl{ margin:14px 0 0; display:grid; grid-template-columns:1fr auto; row-gap:8px; font-family:"Archivo",sans-serif; font-size:.86rem; }
+      .prov-detail dt{ color:var(--ink-soft); } .prov-detail dd{ margin:0; font-weight:600; font-variant-numeric:tabular-nums; }
+      .bars{ margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:4px 34px; }
+      .bar-row{
+        display:grid; grid-template-columns:118px 1fr 52px; gap:10px; align-items:center;
+        background:none; border:none; padding:7px 6px; cursor:pointer; text-align:left; width:100%;
+        font-family:"Archivo",sans-serif; border-radius:8px; min-height:2.25rem;
+      }
+      .bar-row:hover{ background:var(--surface2); }
+      .bar-row.sel{ background:var(--surface2); outline:1px solid var(--line); }
+      .bar-row .nm{ font-size:.84rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .bar-row .track{ height:12px; background:var(--line-soft); border-radius:6px; overflow:hidden; }
+      .bar-row .fill{ height:100%; border-radius:6px; background:var(--blue); transition:width .35s ease, background-color .35s ease; }
+      .bar-row .val{ font-size:.84rem; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+      .extremes{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+      .extreme{ border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--surface); }
+      .extreme .n{ font-size:1.7rem; font-weight:600; color:var(--blue); }
+      .extreme.gold .n{ color:var(--gold); }
+      .extreme p{ margin:4px 0 0; font-size:.95rem; color:var(--ink-soft); }
+      .extreme p strong{ color:var(--ink); }
+
+      /* ---------- Dos relojes ---------- */
+      .clocks{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:26px; }
+      .clock-card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:24px; }
+      .clock-card h3{ margin:0 0 4px; font-size:1.35rem; font-weight:600; }
+      .clock-card .sub{ color:var(--ink-soft); font-size:.98rem; margin:0 0 18px; }
+      .gauge{ position:relative; height:54px; margin:26px 4px 8px; }
+      .gauge .track{ position:absolute; left:0; right:0; top:24px; height:8px; border-radius:4px; background:var(--line-soft); }
+      .gauge .fillg{ position:absolute; left:0; top:24px; height:8px; border-radius:4px; background:var(--gauge-cur, var(--gold)); transition:background .3s ease, width .12s ease; }
+      .gauge .mark{ position:absolute; top:12px; width:2px; height:32px; background:var(--blue); }
+      .gauge .mark-lab{ position:absolute; top:-16px; transform:translateX(-50%); font-family:"Archivo",sans-serif; font-size:.72rem; font-weight:600; color:var(--blue); white-space:nowrap; }
+      .gauge .dot{ position:absolute; top:28px; width:20px; height:20px; border-radius:50%; background:var(--gauge-cur, var(--gold)); border:3px solid var(--surface); box-shadow:0 0 0 1px var(--gauge-cur, var(--gold)); transform:translate(-50%,-50%); cursor:grab; touch-action:none; outline:none; transition:background .3s ease, box-shadow .3s ease, left .12s ease; }
+      .gauge .dot:focus-visible{ box-shadow:0 0 0 3px var(--blue); }
+      .gauge .dot-lab{ position:absolute; top:44px; transform:translateX(-50%); font-family:"Archivo",sans-serif; font-size:.8rem; font-weight:700; color:var(--gauge-cur, var(--gold)); white-space:nowrap; transition:color .3s ease, left .12s ease; }
+      .gauge-hint{ font-family:"Archivo",sans-serif; font-size:.82rem; line-height:1.5; color:var(--ink-soft); margin:26px 0 0; }
+      .gauge-reset{
+        font-family:"Archivo",sans-serif; font-size:.82rem; font-weight:600;
+        border:1px solid var(--line); background:var(--surface2); color:var(--blue);
+        border-radius:999px; padding:7px 14px; cursor:pointer; margin-top:10px; min-height:2.25rem;
+      }
+      .gauge-scale{ display:flex; justify-content:space-between; font-family:"Archivo",sans-serif; font-size:.72rem; color:var(--ink-soft); margin-top:22px; }
+      .clock-big{ font-size:2.2rem; font-weight:600; line-height:1.1; }
+      .clock-big small{ font-size:1rem; font-weight:500; color:var(--ink-soft); }
+      .age-bars{ margin-top:6px; }
+      .age-row{ display:grid; grid-template-columns:44px 1fr 58px; gap:10px; align-items:center; margin-top:12px; font-family:"Archivo",sans-serif; }
+      .age-row .y{ font-size:.85rem; font-weight:600; color:var(--ink-soft); }
+      .age-row .track{ height:20px; background:var(--line-soft); border-radius:6px; overflow:hidden; }
+      .age-row .fill{ height:100%; background:var(--blue); border-radius:6px; }
+      .age-row .fill.old{ background:var(--line); background:#CDBFBB; }
+      @media (prefers-color-scheme: dark){ .age-row .fill.old{ background:#4A3642; } }
+      .age-row .v{ font-size:.95rem; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+      .mini-stats{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+      .mini-stat{ background:var(--surface2); border:1px solid var(--line-soft); border-radius:10px; padding:14px 16px; }
+      .mini-stat .n{ font-size:1.55rem; font-weight:600; color:var(--blue); line-height:1.1; font-variant-numeric:tabular-nums; }
+      .mini-stat .t{ font-family:"Archivo",sans-serif; font-size:.78rem; color:var(--ink-soft); margin-top:5px; line-height:1.45; }
+
+      /* ---------- Calculadora ---------- */
+      .calc-grid{ display:grid; grid-template-columns:1fr 1.15fr; gap:26px; margin-top:8px; }
+      .stepper-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 0; border-bottom:1px solid var(--line-soft); }
+      .stepper-row:last-of-type{ border-bottom:none; }
+      .stepper-row .q{ font-size:1.02rem; line-height:1.35; }
+      .stepper-row .q small{ display:block; font-family:"Archivo",sans-serif; font-size:.76rem; color:var(--ink-soft); margin-top:2px; }
+      .stepper{ display:flex; align-items:center; gap:6px; flex:none; }
+      .stepper button{
+        width:2.5rem; height:2.5rem; border-radius:50%; border:1px solid var(--line);
+        background:var(--surface2); color:var(--blue); font-size:1.25rem; font-weight:700;
+        cursor:pointer; line-height:1; font-family:"Archivo",sans-serif;
+      }
+      .stepper button:disabled{ opacity:.35; cursor:default; }
+      .stepper .val{ min-width:2.2ch; text-align:center; font-size:1.4rem; font-weight:600; font-variant-numeric:tabular-nums; }
+      .calc-out{ background:var(--surface2); border:1px solid var(--line-soft); border-radius:12px; padding:22px; }
+      .calc-out .row{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px dashed var(--line); }
+      .calc-out .row:last-of-type{ border-bottom:none; }
+      .calc-out .k{ font-family:"Archivo",sans-serif; font-size:.86rem; color:var(--ink-soft); line-height:1.4; }
+      .calc-out .v{ font-size:1.5rem; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
+      .calc-out .v.blue{ color:var(--blue); } .calc-out .v.gold{ color:var(--gold); }
+      .calc-out .v small{ font-size:.85rem; color:var(--ink-soft); font-weight:500; }
+      .calc-msg{ margin-top:14px; font-size:1.05rem; line-height:1.5; }
+      .calc-msg strong{ color:var(--blue); }
+      .calc-err{ font-family:"Archivo",sans-serif; font-size:.82rem; color:#A43C2F; min-height:1.2em; margin-top:8px; }
+      @media (prefers-color-scheme: dark){ .calc-err{ color:#E58A73; } }
+
+      /* ---------- Cierre ---------- */
+      .closing{ max-width:62ch; }
+      .closing p{ font-size:1.12rem; }
+      blockquote{
+        margin:26px 0; padding:4px 0 4px 22px; border-left:3px solid var(--gold);
+        font-size:1.3rem; font-style:italic; line-height:1.45;
+      }
+      footer{ margin-top:60px; border-top:1px solid var(--line); padding:26px 0 44px; }
+      footer .fuentes{ font-family:"Archivo",sans-serif; font-size:.82rem; color:var(--ink-soft); line-height:1.7; max-width:70ch; }
+      footer .serie-fin{ font-family:"Archivo",sans-serif; font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-top:20px; }
+
+      @media (max-width:820px){
+        .flow{ grid-template-columns:1fr 1fr; }
+        .flow-step:not(:last-child)::after{ display:none; }
+        .flow-step.total{ grid-column:1 / -1; }
+        .map-grid{ grid-template-columns:1fr; }
+        .clocks{ grid-template-columns:1fr; }
+        .calc-grid{ grid-template-columns:1fr; }
+        .bars{ grid-template-columns:1fr; }
+        .extremes{ grid-template-columns:1fr; }
+        .hero-stats{ grid-template-columns:1fr; }
+        .hero-stat + .hero-stat{ border-left:none; border-top:1px solid var(--line-soft); }
+        .bal-readout{ gap:8px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *{ transition:none !important; animation:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header>
+        <div class="series">Un país que cambia</div>
+        <h1>Los que <span class="dorado">no nacen</span><br />y los que <span class="azul">envejecen</span></h1>
+        <p class="lede">En 2024 nacieron en Cuba <strong>71.358 niños</strong> y murieron <strong>128.098 personas</strong>. Entre la cuna y el cementerio, un país entero cambia de edad. Esta es esa historia, contada con dos relojes que marchan en sentidos opuestos — y con tres herramientas para mirarla de cerca.</p>
+        <p class="byline">Por Dagmary Pérez Aguiar · La Habana, noviembre de 2026 · Datos de la ONEI</p>
+
+        <div class="hero-stats">
+          <div class="hero-stat gold">
+            <div class="num" data-count="1.29" data-dec="2">1,29</div>
+            <div class="lab">hijos por mujer: la fecundidad más baja registrada en Cuba</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" data-count="1978" data-plain="1">1978</div>
+            <div class="lab">último año en que Cuba alcanzó el nivel de reemplazo (2,1 hijos por mujer)</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" data-count="1.8" data-dec="1">1,8</div>
+            <div class="lab">defunciones por cada nacimiento en 2024</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= LA BALANZA ================= -->
+      <section id="balanza">
+        <div class="sec-head">
+          <h2>La balanza de 2024</h2>
+          <p>Pon la balanza en marcha y mira hacia qué lado se inclina el país. Cambia la escala y la historia se cuenta sola.</p>
+        </div>
+
+        <div class="card">
+          <div class="mode-row" role="group" aria-label="Escala de la balanza">
+            <button class="mode-btn" data-mode="anio" aria-pressed="true">El año entero</button>
+            <button class="mode-btn" data-mode="dia" aria-pressed="false">Un día cualquiera</button>
+            <button class="mode-btn" data-mode="diez" aria-pressed="false">Por cada 10 que nacen</button>
+          </div>
+
+          <svg class="balance-fig" viewBox="0 -30 640 280" role="img" aria-label="Balanza inclinada hacia el lado de las defunciones">
+            <!-- fulcro -->
+            <polygon points="320,96 292,196 348,196" fill="var(--metal-soft)" />
+            <rect x="272" y="196" width="96" height="10" rx="4" fill="var(--metal-soft)" />
+            <!-- viga + platillos (grupo que se inclina) -->
+            <g id="beam">
+              <rect x="70" y="58" width="500" height="9" rx="4.5" fill="var(--metal)" />
+              <circle cx="320" cy="62" r="10" fill="var(--metal)" />
+              <!-- platillo izquierdo: nacimientos -->
+              <g id="panL">
+                <line x1="95" y1="64" x2="72" y2="118" stroke="var(--metal)" stroke-width="2" />
+                <line x1="95" y1="64" x2="118" y2="118" stroke="var(--metal)" stroke-width="2" />
+                <circle id="wL" class="ball" cx="95" cy="98" r="24" fill="#D6E169" opacity="0.92" tabindex="0" role="slider" aria-label="Pelota de los nacimientos: arrástrala un poco para menear la balanza, o usa las flechas del teclado" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0" />
+                <circle id="hitL" class="ball-hit" cx="95" cy="98" r="52" aria-hidden="true" />
+                <path d="M58,120 Q95,138 132,120 L126,132 Q95,146 64,132 Z" fill="var(--metal)" />
+              </g>
+              <!-- platillo derecho: defunciones -->
+              <g id="panR">
+                <line x1="545" y1="64" x2="522" y2="118" stroke="var(--metal)" stroke-width="2" />
+                <line x1="545" y1="64" x2="568" y2="118" stroke="var(--metal)" stroke-width="2" />
+                <circle id="wR" class="ball" cx="545" cy="92" r="32" fill="var(--deaths)" opacity="0.92" tabindex="0" role="slider" aria-label="Pelota de las defunciones: arrástrala un poco para menear la balanza, o usa las flechas del teclado" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0" />
+                <circle id="hitR" class="ball-hit" cx="545" cy="92" r="52" aria-hidden="true" />
+                <path d="M508,120 Q545,138 582,120 L576,132 Q545,146 514,132 Z" fill="var(--metal)" />
+              </g>
+            </g>
+            <!-- suelo -->
+            <line x1="30" y1="228" x2="610" y2="228" stroke="var(--line)" stroke-width="2" />
+          </svg>
+
+          <div class="bal-readout">
+            <div class="bal-side b">
+              <div class="n" id="balB">71.358</div>
+              <div class="t">Nacimientos</div>
+              <div class="s" id="balBs">bebés que llegaron en 2024</div>
+            </div>
+            <div class="bal-vs">frente a</div>
+            <div class="bal-side d">
+              <div class="n" id="balD">128.098</div>
+              <div class="t">Defunciones</div>
+              <div class="s" id="balDs">personas que se despidieron</div>
+            </div>
+          </div>
+
+          <p class="bal-verdict" id="balVerdict">La cuenta del año: <strong>56.740 personas menos</strong> solo por la diferencia entre nacer y morir, antes de contar a quienes emigraron.</p>
+          <p class="src">Fuente: ONEI, Anuario Demográfico de Cuba 2024. Los promedios por día se calculan sobre los 366 días del año bisiesto 2024.</p>
+        </div>
+
+        <div class="flow" aria-label="Componentes del cambio de población en 2024">
+          <div class="flow-step">
+            <div class="k">Población al cierre de 2023</div>
+            <div class="v">10.055.968</div>
+          </div>
+          <div class="flow-step plus">
+            <div class="k">Nacimientos</div>
+            <div class="v">+71.358</div>
+          </div>
+          <div class="flow-step minus">
+            <div class="k">Defunciones</div>
+            <div class="v">−128.098</div>
+          </div>
+          <div class="flow-step minus">
+            <div class="k">Saldo migratorio externo</div>
+            <div class="v">−251.221</div>
+          </div>
+          <div class="flow-step total">
+            <div class="k">Población al cierre de 2024</div>
+            <div class="v">9.748.007</div>
+          </div>
+        </div>
+        <p class="flow-note">La cuenta completa de 2024: entre los que no nacieron, los que murieron y los que se fueron, Cuba perdió <strong>307.961 personas en un solo año</strong>. Fuente: ONEI, componentes del cambio poblacional 2024.</p>
+      </section>
+
+      <!-- ================= EL MAPA DE LA VEJEZ ================= -->
+      <section id="mapa">
+        <div class="sec-head">
+          <h2>El mapa de la vejez</h2>
+          <p>El país envejece en las 16 provincias, sin excepción. Mueve el año y toca una provincia: en todas sube el porcentaje de personas de 60 años o más, pero no al mismo ritmo.</p>
+        </div>
+
+        <div class="card">
+          <div class="year-row">
+            <span class="year-big" id="yearBig">2024</span>
+            <input type="range" id="yearRange" min="2017" max="2024" step="1" value="2024" aria-label="Año del mapa" />
+            <button class="play-btn" id="playBtn" type="button">▶ Ver los años pasar</button>
+          </div>
+
+          <div class="map-grid">
+            <div>
+              <svg class="map-svg" id="mapSvg" viewBox="0 0 1000 340" role="group" aria-label="Mapa de Cuba por provincias: porcentaje de población de 60 años o más"></svg>
+              <div class="legend">
+                <span>Menos de 22&nbsp;%</span>
+                <div class="bar" aria-hidden="true"></div>
+                <span>27,5&nbsp;% o más</span>
+                <span>· Media nacional 2024: <strong>25,7&nbsp;%</strong></span>
+              </div>
+            </div>
+            <aside class="prov-detail" id="provDetail" aria-live="polite"></aside>
+          </div>
+
+          <div class="bars" id="bars" aria-label="Ranking de provincias por envejecimiento"></div>
+
+          <div class="extremes">
+            <div class="extreme">
+              <div class="n">36,8&nbsp;%</div>
+              <p><strong>Plaza de la Revolución</strong>, en La Habana, es el municipio más envejecido del país: más de uno de cada tres vecinos tiene 60 años o más.</p>
+            </div>
+            <div class="extreme gold">
+              <div class="n">17,1&nbsp;%</div>
+              <p>En el otro extremo está <strong>Yateras</strong>, en Guantánamo: el municipio menos envejecido. Entre uno y otro cabe un país entero de diferencias.</p>
+            </div>
+          </div>
+
+          <p class="src">Fuente: ONEI, <em>El envejecimiento de la población. Cuba y sus territorios 2024</em>, tabla 3 (grado de envejecimiento por provincias). Hasta 2020, población residente; desde 2021, población efectiva. Límites provinciales: GeoJSON abierto de Covid19CubaData.</p>
+        </div>
+      </section>
+
+      <!-- ================= LOS DOS RELOJES ================= -->
+      <section id="relojes">
+        <div class="sec-head">
+          <h2>Dos relojes en sentidos opuestos</h2>
+          <p>El de los nacimientos, cada vez más lento. El de la vejez, cada vez más concurrido. Mirarlos al mismo tiempo es mirar la señal que Cuba lleva dando desde 1978.</p>
+        </div>
+
+        <div class="clocks">
+          <div class="clock-card">
+            <h3>El reloj que se frena</h3>
+            <p class="sub">Hijos por mujer en Cuba. Para que una población se mantenga estable necesita 2,1: el nivel de reemplazo.</p>
+            <div class="gauge" id="gauge">
+              <div class="track"></div>
+              <div class="fillg" id="gaugeFill" style="width:43%"></div>
+              <div class="mark" style="left:70%" aria-hidden="true">
+                <span class="mark-lab">Reemplazo: 2,1</span>
+              </div>
+              <div class="dot" id="gaugeDot" style="left:43%" tabindex="0" role="slider" aria-label="Hijos por mujer: arrastra el punto, toca la barra o usa las flechas del teclado" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1.29" aria-valuetext="1,29 hijos por mujer"></div>
+              <span class="dot-lab" id="gaugeLab" style="left:43%">2024: 1,29</span>
+            </div>
+            <div class="gauge-scale"><span>0</span><span>1</span><span>2</span><span>3 hijos por mujer</span></div>
+            <button class="gauge-reset" id="gaugeReset" type="button" hidden>Volver al dato de 2024: 1,29</button>
+            <p class="gauge-hint" id="gaugeReadout" aria-live="polite"></p>
+            <p style="margin:20px 0 0">Cuba no alcanza el nivel de reemplazo <strong>desde 1978</strong>: lleva 46 años teniendo menos hijos de los necesarios para relevarse a sí misma. Detrás hay mujeres que estudian y trabajan, viviendas que no alcanzan, proyectos que se posponen y jóvenes que hacen las maletas antes de hacer familia.</p>
+          </div>
+
+          <div class="clock-card">
+            <h3>El reloj que se llena</h3>
+            <p class="sub">Personas de 60 años o más, como porcentaje de la población total del país.</p>
+            <div class="age-bars">
+              <div class="age-row">
+                <span class="y">2015</span>
+                <div class="track"><div class="fill old" style="width:55.4%"></div></div>
+                <span class="v">19,4&nbsp;%</span>
+              </div>
+              <div class="age-row">
+                <span class="y">2024</span>
+                <div class="track"><div class="fill" style="width:73.4%"></div></div>
+                <span class="v">25,7&nbsp;%</span>
+              </div>
+            </div>
+            <p style="margin:16px 0 0">En nueve años, la vejez ganó 6,3 puntos: hoy <strong>una de cada cuatro personas</strong> en Cuba tiene 60 años o más.</p>
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <div class="n">710</div>
+                <div class="t">personas en edades inactivas por cada 1.000 en edad de trabajar (relación de dependencia, 2024)</div>
+              </div>
+              <div class="mini-stat">
+                <div class="n">42,1 años</div>
+                <div class="t">es la edad media de la población cubana en 2024</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="src">Fuentes: ONEI, Anuario Demográfico de Cuba 2024 e indicadores de envejecimiento poblacional; ONEI / CEPDE, estudios sobre fecundidad y dinámica demográfica.</p>
+      </section>
+
+      <!-- ================= CALCULADORA FAMILIAR ================= -->
+      <section id="familia">
+        <div class="sec-head">
+          <h2>Haz la cuenta en tu propia familia</h2>
+          <p>La historia cierra con una pregunta doméstica: ¿quiénes tienen más de 60 años en tu familia, y quién los cuida o los cuidará? Responde con los tuyos y compáralos con el país.</p>
+        </div>
+
+        <div class="card">
+          <div class="calc-grid">
+            <div>
+              <div class="stepper-row">
+                <div class="q">¿Cuántas personas forman tu familia?<small>Las que cuentas como tu núcleo cercano</small></div>
+                <div class="stepper">
+                  <button type="button" data-step="total,-1" aria-label="Quitar una persona">−</button>
+                  <span class="val" id="inTotal">6</span>
+                  <button type="button" data-step="total,1" aria-label="Añadir una persona">+</button>
+                </div>
+              </div>
+              <div class="stepper-row">
+                <div class="q">¿Cuántas tienen 60 años o más?<small>Abuelos, padres, tíos mayores…</small></div>
+                <div class="stepper">
+                  <button type="button" data-step="mayores,-1" aria-label="Quitar una persona mayor">−</button>
+                  <span class="val" id="inMayores">2</span>
+                  <button type="button" data-step="mayores,1" aria-label="Añadir una persona mayor">+</button>
+                </div>
+              </div>
+              <div class="stepper-row">
+                <div class="q">¿Cuántas tienen menos de 15 años?<small>Niños y adolescentes de la familia</small></div>
+                <div class="stepper">
+                  <button type="button" data-step="menores,-1" aria-label="Quitar un menor">−</button>
+                  <span class="val" id="inMenores">1</span>
+                  <button type="button" data-step="menores,1" aria-label="Añadir un menor">+</button>
+                </div>
+              </div>
+              <p class="calc-err" id="calcErr" role="alert"></p>
+            </div>
+
+            <div class="calc-out" aria-live="polite">
+              <div class="row">
+                <span class="k">Personas de 60 años o más en tu familia</span>
+                <span class="v gold" id="outPct">33,3&nbsp;%</span>
+              </div>
+              <div class="row">
+                <span class="k">En Cuba (2024)</span>
+                <span class="v blue">25,7&nbsp;% <small>· 1 de cada 4</small></span>
+              </div>
+              <div class="row">
+                <span class="k">Personas en edad de trabajar (15 a 59) por cada persona mayor</span>
+                <span class="v" id="outCuida">1,5</span>
+              </div>
+              <div class="row">
+                <span class="k">Dependencia en tu familia: personas en edades inactivas por cada 1.000 en edad de trabajar</span>
+                <span class="v" id="outDep">1.000</span>
+              </div>
+              <div class="row">
+                <span class="k">Dependencia en Cuba (2024)</span>
+                <span class="v blue">710</span>
+              </div>
+              <p class="calc-msg" id="calcMsg"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CIERRE ================= -->
+      <section id="cierre">
+        <div class="closing">
+          <h2>Un éxito con factura</h2>
+          <p>Hay que matizar: que un país envejezca significa, antes que nada, que su gente vive más años. La factura llega después, y no es pequeña: más pensiones que sostener entre menos trabajadores, más cuidados que ofrecer entre menos hijos, más abuelos que viven solos porque los nietos, si los hay, viven en otro país.</p>
+          <blockquote>Los datos demográficos no gritan: dan señales con décadas de antelación. Cuba lleva desde 1978 dando la misma señal.</blockquote>
+          <p>Atenderla a tiempo —en políticas, en cuidados, en oportunidades para los jóvenes— marca la diferencia entre un país que envejece con dignidad y uno que envejece por descuido. Conversarlo ahora, con los datos sobre la mesa, es parte de envejecer con dignidad.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p class="fuentes"><strong>Fuentes:</strong> ONEI, Anuario Demográfico de Cuba 2024 · ONEI, <em>El envejecimiento de la población. Cuba y sus territorios 2024</em> · ONEI, componentes del cambio poblacional y población efectiva 2024 · ONEI / CEPDE, estudios sobre fecundidad y dinámica demográfica · Límites provinciales: GeoJSON abierto de Covid19CubaData. Página interactiva construida a partir de la historia «Los que no nacen y los que envejecen», de Dagmary Pérez Aguiar.</p>
+        <p class="serie-fin">Un país que cambia</p>
+      </footer>
+    </main>
+
+    <script>
+    (function(){
+      "use strict";
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- utilidades de formato (español) ---------- */
+      function fmtInt(n){
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+      function fmtDec(n, dec){
+        return n.toFixed(dec).replace(".", ",");
+      }
+      function animateNum(el, from, to, dec, plain, dur){
+        if (reduced || dur <= 0){ setNum(el, to, dec, plain); return; }
+        var t0 = null;
+        function frame(ts){
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          var e = 1 - Math.pow(1 - p, 3);
+          setNum(el, from + (to - from) * e, dec, plain);
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      function setNum(el, v, dec, plain){
+        if (plain){ el.textContent = Math.round(v).toString(); }
+        else if (dec > 0){ el.textContent = fmtDec(v, dec); }
+        else { el.textContent = fmtInt(v); }
+      }
+
+      /* ---------- LA BALANZA ---------- */
+      var MODES = {
+        anio: {
+          b: 71358, d: 128098,
+          bs: "bebés que llegaron en 2024", ds: "personas que se despidieron",
+          verdict: "La cuenta del año: <strong>56.740 personas menos</strong> solo por la diferencia entre nacer y morir, antes de contar a quienes emigraron."
+        },
+        dia: {
+          b: 195, d: 350,
+          bs: "bebés nacen en un día promedio", ds: "personas mueren en un día promedio",
+          verdict: "En un día cualquiera de 2024 el país amanecía con unos 195 bebés nuevos y se despedía de unas 350 personas: <strong>155 menos cada día</strong>, sin contar la emigración."
+        },
+        diez: {
+          b: 10, d: 18,
+          bs: "nacimientos", ds: "defunciones por cada 10 nacimientos",
+          verdict: "Dicho en pequeño: <strong>por cada 10 bebés</strong> que llegaron al mundo en 2024, <strong>se despidieron 18 personas</strong>. La balanza hace años que no se equilibra."
+        }
+      };
+      var beam = document.getElementById("beam");
+      var panL = document.getElementById("panL");
+      var panR = document.getElementById("panR");
+      var wL = document.getElementById("wL");
+      var wR = document.getElementById("wR");
+      var balB = document.getElementById("balB");
+      var balD = document.getElementById("balD");
+      var balBs = document.getElementById("balBs");
+      var balDs = document.getElementById("balDs");
+      var balVerdict = document.getElementById("balVerdict");
+      var curB = 71358, curD = 128098, curAngle = 0;
+      var tiltToken = 0;
+      var resetTimer = null;
+
+      /* Las pelotas NO cambian de tamaño: sus radios quedan fijos siempre
+         (24 la de nacimientos, 32 la de defunciones, como en el SVG).
+         Manipularlas solo menea la balanza: un balanceo amplio (±12°)
+         alrededor del ángulo de los datos, sin tocar jamás el radio ni
+         el centro de ninguna de las dos. El recorrido anterior, de solo
+         ±5°, apenas se veía: la viga mide 500 unidades y 5° mueven cada
+         platillo unos 20 px, por eso la movilidad parecía mínima. Con
+         ±12° cada platillo recorre unos 47 px y el meneo se nota de
+         verdad. El viewBox de la figura lleva 30 unidades de aire por
+         arriba para que el platillo que sube no se recorte. */
+      var R_L = 24, R_R = 32;
+      var BASE_ANGLE = 30 * (R_R * R_R - R_L * R_L) / (R_R * R_R + R_L * R_L);
+      var WIGGLE_MAX = 12;
+      function clampWiggle(a){
+        return Math.max(BASE_ANGLE - WIGGLE_MAX, Math.min(BASE_ANGLE + WIGGLE_MAX, a));
+      }
+      function setTilt(angle){
+        curAngle = angle;
+        beam.setAttribute("transform", "rotate(" + angle + " 320 62)");
+        panL.setAttribute("transform", "rotate(" + (-angle) + " 95 64)");
+        panR.setAttribute("transform", "rotate(" + (-angle) + " 545 64)");
+        var off = Math.round(angle - BASE_ANGLE);
+        wL.setAttribute("aria-valuenow", off);
+        wR.setAttribute("aria-valuenow", off);
+      }
+      function animateTilt(toAngle, dur){
+        if (reduced){ setTilt(toAngle); return; }
+        var token = ++tiltToken;
+        var fromA = curAngle;
+        /* Balanceo: primero se inclina un poco hacia el lado contrario y luego
+           cae hacia su posición, para que el movimiento se vea en cada cambio. */
+        var midA = -toAngle * 0.35;
+        var t0 = null;
+        function frame(ts){
+          if (token !== tiltToken) return;
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          var a;
+          if (p < 0.32){
+            var q = p / 0.32, e1 = 1 - Math.pow(1 - q, 2);
+            a = fromA + (midA - fromA) * e1;
+          } else {
+            var q2 = (p - 0.32) / 0.68, e2 = 1 - Math.pow(1 - q2, 3);
+            a = midA + (toAngle - midA) * e2;
+          }
+          setTilt(a);
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      function goManual(){
+        tiltToken++;
+        if (resetTimer){ clearTimeout(resetTimer); resetTimer = null; }
+      }
+      /* Al soltar la pelota (o al dejar de pulsar las flechas), la balanza
+         vuelve sola a su posición original: la inclinación de los datos
+         (las pelotas nunca cambian de tamaño al arrastrar). */
+      function scheduleReset(delay){
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function(){
+          resetTimer = null;
+          animateTilt(BASE_ANGLE, 900);
+        }, delay);
+      }
+      function setMode(mode){
+        if (resetTimer){ clearTimeout(resetTimer); resetTimer = null; }
+        var m = MODES[mode];
+        document.querySelectorAll(".mode-btn").forEach(function(b){
+          b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
+        });
+        animateNum(balB, curB, m.b, 0, false, 800);
+        animateNum(balD, curD, m.d, 0, false, 800);
+        curB = m.b; curD = m.d;
+        balBs.textContent = m.bs;
+        balDs.textContent = m.ds;
+        balVerdict.innerHTML = m.verdict;
+        animateTilt(BASE_ANGLE, 1000);
+      }
+      document.querySelectorAll(".mode-btn").forEach(function(b){
+        b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
+      });
+
+      /* ---------- Pelotas que se menean ---------- */
+      /* Arrastrar solo menea la balanza: el desplazamiento vertical se
+         convierte en grados de inclinación extra (tope ±12°) hacia el
+         lado de la pelota que se mueve. El tamaño de las pelotas no se
+         toca en ningún momento.
+         La balanza «se resistía» al tocarla por dos causas: (1) el agarre
+         era solo la pelota visible, de ≈13 px de radio en el móvil, así
+         que el dedo fallaba y arrastraba la página; ahora el agarre es el
+         círculo invisible .ball-hit (r=52) alrededor de cada pelota, con
+         touch-action:none y captura del puntero, así el gesto no se lo
+         roba el scroll. (2) El recorrido era mínimo: tope de ±5° con
+         0,2°/px, así que ni arrastrando mucho se movía más que unos
+         pocos grados. Ahora el tope es ±12° y la sensibilidad 0,38°/px:
+         el balanceo completo llega con ≈32 px de dedo y la viga sigue
+         al dedo sin pasos intermedios, fotograma a fotograma. */
+      function makeDraggable(ball, isLeft){
+        var drag = null;
+        ball.addEventListener("pointerdown", function(ev){
+          ev.preventDefault();
+          drag = { y: ev.clientY };
+          try { ball.setPointerCapture(ev.pointerId); } catch (e) {}
+          ball.style.cursor = "grabbing";
+          goManual();
+        });
+        ball.addEventListener("pointermove", function(ev){
+          if (!drag) return;
+          var dy = (ev.clientY - drag.y) * 0.38;
+          dy = Math.max(-WIGGLE_MAX, Math.min(WIGGLE_MAX, dy));
+          setTilt(clampWiggle(BASE_ANGLE + (isLeft ? -dy : dy)));
+        });
+        function endDrag(){
+          if (!drag) return;
+          drag = null;
+          ball.style.cursor = "grab";
+          scheduleReset(600);
+        }
+        ball.addEventListener("pointerup", endDrag);
+        ball.addEventListener("pointercancel", endDrag);
+        ball.addEventListener("keydown", function(ev){
+          var delta = 0;
+          if (ev.key === "ArrowDown" || ev.key === "ArrowRight") delta = 3;
+          else if (ev.key === "ArrowUp" || ev.key === "ArrowLeft") delta = -3;
+          else return;
+          ev.preventDefault();
+          goManual();
+          setTilt(clampWiggle(curAngle + (isLeft ? -delta : delta)));
+          scheduleReset(1400);
+        });
+      }
+      makeDraggable(wL, true);
+      makeDraggable(wR, false);
+      /* El mismo arrastre desde el área táctil amplia de cada pelota. */
+      makeDraggable(document.getElementById("hitL"), true);
+      makeDraggable(document.getElementById("hitR"), false);
+
+      var balFig = document.querySelector(".balance-fig");
+      if ("IntersectionObserver" in window){
+        var balIO = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if (en.isIntersecting){
+              animateTilt(BASE_ANGLE, 1200);
+              balIO.disconnect();
+            }
+          });
+        }, { threshold: 0.25 });
+        balIO.observe(balFig);
+      } else {
+        setTilt(BASE_ANGLE);
+      }
+
+      /* ---------- EL MAPA DE LA VEJEZ ---------- */
+      var PATHS = {"viewBox": "0 0 1000 340", "provinces": {"lha": {"name": "La Habana", "d": "M235.4,27.8 L248.6,18.8 L253.6,22.1 L254.6,19.3 L251.7,18.5 L256.4,16.6 L275.0,16.2 L275.9,18.8 L274.2,27.4 L263.4,26.6 L265.8,32.9 L261.3,36.7 L244.8,38.2 L238.2,31.2 L239.6,25.7 L235.4,27.8 Z"}, "mat": {"name": "Matanzas", "d": "M314.2,72.6 L320.2,61.0 L312.6,57.1 L315.0,53.3 L310.0,47.6 L311.4,39.8 L305.2,35.1 L310.1,25.3 L312.2,26.7 L312.3,19.0 L323.5,20.4 L325.3,24.8 L322.4,29.2 L327.8,29.0 L330.0,23.6 L343.9,20.3 L348.1,20.3 L360.4,30.8 L365.1,24.3 L372.3,22.4 L375.6,28.2 L404.3,24.0 L405.8,34.5 L394.9,34.7 L396.3,40.7 L393.1,43.4 L401.9,51.8 L407.9,48.6 L412.3,56.2 L409.3,58.7 L410.2,67.5 L414.5,75.5 L405.5,82.7 L380.6,83.5 L377.1,92.5 L380.1,93.0 L380.9,105.4 L387.0,111.4 L405.0,114.4 L407.6,121.4 L367.2,119.5 L361.4,115.7 L355.1,99.6 L352.2,100.2 L352.6,121.0 L351.2,113.1 L347.1,117.2 L339.6,117.6 L337.2,109.7 L328.6,109.8 L327.9,107.0 L300.2,109.4 L296.2,102.5 L269.1,88.9 L272.2,85.6 L309.6,83.4 L314.2,80.1 L314.2,72.6 Z M404.8,15.4 L404.6,13.1 L404.8,15.4 Z M405.0,18.6 L408.2,19.8 L405.0,18.6 Z M403.5,13.1 L403.5,15.3 L403.5,13.1 Z M417.4,14.5 L418.3,16.9 L417.4,14.5 Z M414.2,15.8 L416.6,17.3 L414.2,15.8 Z M411.3,15.6 L410.0,17.5 L409.1,14.5 L411.3,15.6 Z M306.3,109.5 L310.6,110.8 L306.3,109.5 Z M313.9,110.9 L311.2,108.1 L313.9,110.9 Z M316.5,109.5 L316.7,115.2 L316.9,111.1 L314.3,111.5 L316.5,109.5 Z M317.6,118.2 L317.1,115.5 L317.6,118.2 Z M323.9,121.4 L319.0,118.3 L323.9,121.4 Z M332.0,118.7 L337.6,123.4 L341.8,123.2 L340.4,120.1 L343.9,123.0 L337.5,123.6 L332.0,118.7 Z M346.8,20.2 L344.3,20.3 L361.2,14.6 L346.8,20.2 Z M396.5,22.4 L398.7,22.8 L396.5,22.4 Z M376.3,21.7 L372.9,23.0 L376.3,21.7 Z M379.4,21.1 L376.8,22.1 L383.2,17.9 L387.1,19.1 L385.9,16.1 L389.7,20.1 L379.4,21.1 Z M382.7,9.1 L382.9,11.4 L382.7,9.1 Z M395.0,13.7 L397.4,14.9 L395.0,13.7 Z"}, "cfg": {"name": "Cienfuegos", "d": "M412.6,75.6 L421.1,71.2 L427.5,78.3 L434.5,71.7 L439.1,74.9 L439.3,93.7 L447.5,94.6 L446.1,96.8 L453.5,103.3 L450.9,113.7 L457.8,130.2 L451.2,142.0 L434.7,135.4 L430.2,128.1 L421.0,123.0 L419.9,119.0 L426.6,120.3 L416.3,108.4 L411.6,110.8 L417.6,115.5 L419.3,122.0 L407.6,121.4 L405.0,114.4 L394.1,114.5 L380.9,105.4 L380.1,93.0 L377.1,92.5 L379.4,84.3 L405.5,82.7 L412.6,75.6 Z"}, "ssp": {"name": "Sancti Spíritus", "d": "M457.8,130.2 L466.7,123.6 L478.6,126.8 L476.9,123.7 L482.5,117.8 L478.7,110.6 L480.9,106.0 L500.0,112.2 L509.2,102.1 L518.4,104.4 L521.0,98.9 L514.0,95.8 L513.4,83.0 L526.5,90.9 L555.1,89.2 L543.6,116.3 L552.0,124.8 L549.3,132.1 L544.6,131.3 L537.3,148.5 L540.5,151.1 L539.7,156.6 L545.9,155.6 L546.4,152.6 L551.8,154.9 L548.6,163.5 L526.9,167.9 L519.7,163.0 L508.4,163.3 L505.0,158.2 L500.7,161.6 L492.3,155.0 L485.4,155.9 L475.8,149.8 L475.7,156.8 L475.0,151.2 L469.8,153.4 L472.1,148.9 L459.1,148.9 L461.3,151.3 L456.8,143.8 L450.6,142.8 L457.8,130.2 Z M473.5,153.1 L470.1,154.5 L473.5,153.1 Z M475.4,155.7 L474.8,151.3 L475.4,155.7 Z M506.6,160.9 L508.0,163.1 L506.6,160.9 Z M521.7,81.9 L518.4,82.8 L521.7,81.9 Z M522.2,83.9 L526.0,83.7 L522.2,83.9 Z M525.7,87.3 L525.0,89.9 L525.7,87.3 Z M528.8,85.1 L526.6,86.2 L528.8,85.1 Z"}, "ltu": {"name": "Las Tunas", "d": "M652.2,244.9 L657.4,230.8 L667.4,229.8 L666.9,222.8 L669.7,221.8 L675.1,225.6 L674.6,222.6 L679.9,220.9 L678.4,218.2 L683.5,219.0 L685.9,211.2 L688.1,216.1 L693.8,217.7 L694.0,222.0 L695.1,218.9 L698.8,220.3 L703.3,212.1 L710.7,209.8 L713.7,197.1 L718.7,190.9 L713.3,190.4 L716.9,179.2 L723.8,182.1 L726.6,180.1 L726.4,183.6 L730.1,176.4 L739.8,179.4 L741.7,184.8 L734.4,186.6 L735.6,191.7 L740.3,187.5 L740.4,190.8 L743.1,182.4 L756.0,185.8 L758.0,189.5 L748.7,192.7 L757.2,195.9 L756.8,190.8 L764.9,194.4 L765.6,191.9 L766.8,196.6 L759.5,197.5 L767.7,202.3 L771.6,197.9 L767.0,195.6 L768.7,192.8 L786.8,195.7 L785.2,206.4 L771.7,212.9 L768.0,221.2 L753.9,222.1 L753.1,233.0 L749.6,236.9 L752.9,242.9 L746.0,248.5 L743.2,242.7 L727.4,241.7 L721.7,245.1 L719.0,240.9 L705.6,240.8 L706.6,246.5 L702.4,252.0 L702.7,248.2 L701.1,250.6 L699.6,248.4 L702.5,247.2 L694.5,244.9 L683.9,249.5 L652.2,244.9 Z"}, "hol": {"name": "Holguín", "d": "M785.4,202.2 L786.8,195.7 L800.8,202.9 L802.5,210.3 L808.2,209.0 L810.3,212.8 L815.3,210.0 L817.7,212.7 L821.5,207.9 L824.5,208.4 L823.3,211.5 L830.7,206.2 L848.0,212.2 L851.8,217.9 L848.2,226.8 L843.2,230.4 L837.6,224.1 L838.7,228.0 L834.5,229.9 L838.5,230.1 L837.8,233.2 L842.1,229.8 L843.0,232.6 L842.7,230.0 L848.9,231.0 L853.6,238.7 L847.7,233.1 L840.5,236.0 L834.3,233.9 L834.6,246.4 L841.1,247.2 L844.5,240.1 L847.3,242.9 L849.8,240.9 L849.0,246.2 L853.8,242.9 L851.5,239.8 L856.6,238.2 L860.6,243.6 L851.7,244.3 L853.2,248.8 L854.0,245.4 L859.4,247.9 L860.5,244.0 L863.1,248.4 L860.8,243.7 L864.1,242.7 L873.5,245.5 L869.6,247.3 L874.3,251.2 L881.1,250.0 L874.4,245.1 L882.4,245.1 L888.9,250.1 L891.6,247.5 L893.5,250.7 L904.6,247.2 L916.2,254.5 L926.4,254.5 L928.1,260.4 L922.2,264.7 L922.2,271.0 L917.2,275.3 L907.6,268.4 L902.7,269.3 L904.5,274.7 L890.3,267.5 L883.9,268.4 L881.5,276.6 L872.0,271.0 L868.9,273.1 L867.9,261.5 L849.2,264.9 L845.0,271.7 L835.9,269.7 L827.4,274.5 L819.6,268.5 L821.4,266.3 L808.7,259.0 L810.0,262.2 L804.2,266.8 L806.2,273.6 L796.7,272.2 L791.4,263.5 L763.6,253.4 L763.3,247.5 L759.5,249.5 L751.3,245.7 L752.9,242.9 L749.6,239.3 L753.9,222.1 L768.0,221.2 L771.7,212.9 L785.2,206.4 L785.4,202.2 Z M848.2,243.5 L846.3,244.8 L848.2,243.5 Z M849.3,244.5 L849.7,241.8 L849.3,244.5 Z M909.5,247.2 L912.3,248.4 L909.5,247.2 Z"}, "gra": {"name": "Granma", "d": "M706.3,247.4 L705.6,240.8 L719.0,240.9 L721.7,245.1 L727.4,241.7 L743.2,242.7 L746.0,248.5 L751.4,243.8 L757.2,248.8 L763.3,247.5 L763.6,253.4 L791.4,263.5 L796.4,273.7 L793.2,275.0 L791.3,269.0 L789.4,278.6 L782.8,277.3 L779.6,289.6 L776.0,290.7 L778.4,303.6 L770.4,307.8 L764.5,306.9 L764.2,310.4 L746.1,310.8 L742.9,307.4 L740.3,310.9 L732.4,311.3 L729.0,316.5 L720.3,317.8 L722.8,322.2 L698.4,320.3 L694.6,325.7 L660.5,326.8 L674.3,303.3 L680.1,303.1 L691.8,292.5 L701.5,289.1 L703.4,284.7 L709.4,285.3 L716.2,277.2 L718.8,267.6 L714.9,263.0 L724.7,261.4 L703.8,261.2 L704.7,256.5 L709.0,254.9 L703.0,248.8 L706.3,247.4 Z M712.6,262.9 L710.4,262.1 L712.7,259.6 L717.1,261.9 L712.6,262.9 Z"}, "stg": {"name": "Santiago de Cuba", "d": "M721.8,317.2 L729.0,316.5 L732.4,311.3 L740.3,310.9 L742.9,307.4 L746.1,310.8 L759.4,311.3 L778.4,303.6 L776.0,290.7 L779.6,289.6 L782.8,277.3 L789.4,278.6 L791.0,269.2 L794.7,275.6 L800.9,271.0 L804.1,271.4 L803.2,274.7 L806.2,273.6 L804.2,266.8 L810.0,262.2 L808.7,259.0 L821.4,266.3 L819.6,268.5 L827.4,274.5 L835.9,269.7 L845.0,271.7 L849.2,264.9 L867.9,261.5 L866.3,269.0 L870.1,271.6 L860.3,281.9 L860.2,295.2 L865.8,302.5 L858.9,305.5 L859.0,311.0 L868.9,322.6 L860.9,319.5 L862.2,322.2 L850.7,322.1 L840.5,315.7 L826.0,315.2 L828.1,309.5 L825.4,309.6 L825.5,314.8 L817.4,316.1 L793.7,312.4 L782.7,316.1 L737.6,317.8 L724.6,322.8 L721.8,317.2 Z"}, "ijv": {"name": "Isla de la Juventud", "d": "M177.7,160.7 L191.9,168.8 L200.1,162.9 L199.2,167.4 L202.1,163.5 L196.7,162.8 L192.5,154.7 L195.1,154.1 L192.0,154.7 L186.6,146.1 L198.8,131.7 L207.9,132.2 L223.1,138.0 L217.8,144.3 L221.7,142.3 L232.0,149.8 L229.7,157.4 L235.3,165.9 L203.9,178.2 L187.9,175.2 L177.7,160.7 Z M225.8,128.1 L223.6,127.0 L225.8,128.1 Z M231.6,136.6 L228.7,135.6 L231.6,136.6 Z M233.8,150.5 L236.9,150.8 L232.7,152.6 L232.4,148.1 L233.8,150.5 Z M241.9,165.1 L246.5,166.3 L241.9,165.1 Z M252.2,162.2 L253.5,164.2 L252.2,162.2 Z M272.4,160.7 L271.4,163.4 L272.4,160.7 Z M273.6,163.4 L278.2,162.1 L273.6,163.4 Z M278.5,162.8 L273.5,166.8 L278.5,162.8 Z M283.9,160.8 L286.1,160.0 L280.1,163.8 L283.9,160.8 Z M284.2,158.7 L286.3,159.9 L284.2,158.7 Z M292.5,159.9 L298.2,156.9 L290.8,162.5 L288.4,158.7 L292.5,159.9 Z M297.6,153.8 L295.6,155.3 L297.6,153.8 Z M300.2,158.0 L302.0,159.6 L300.2,158.0 Z M331.3,158.8 L339.9,153.7 L326.7,163.4 L321.2,162.2 L331.3,158.8 Z M177.6,144.6 L178.6,147.2 L177.6,144.6 Z M254.8,166.1 L258.7,163.7 L254.8,166.1 Z"}, "cam": {"name": "Camagüey", "d": "M579.7,169.7 L594.3,161.0 L596.2,163.1 L598.3,156.8 L607.3,151.1 L609.9,143.1 L615.7,148.8 L620.9,148.4 L624.0,143.7 L614.1,131.3 L630.2,123.4 L630.9,118.6 L646.5,138.7 L649.6,129.0 L654.7,129.5 L649.8,133.4 L654.0,138.1 L657.2,137.3 L659.8,144.5 L679.5,149.1 L688.8,159.9 L696.0,159.9 L689.7,153.4 L691.9,147.0 L706.2,155.7 L699.6,151.7 L700.4,154.2 L713.1,157.1 L716.0,163.3 L712.0,168.3 L701.7,161.9 L693.2,161.7 L707.1,168.2 L700.8,170.2 L702.3,176.1 L711.9,175.9 L717.5,162.5 L730.1,176.0 L721.7,181.1 L716.9,179.2 L713.3,190.4 L718.7,190.9 L713.7,197.1 L711.4,208.7 L703.3,212.1 L698.8,220.3 L695.1,218.9 L694.0,222.0 L693.8,217.7 L688.1,216.1 L686.4,211.0 L683.5,219.0 L678.4,218.2 L679.9,220.9 L674.6,222.6 L675.1,225.6 L669.7,221.8 L666.9,222.8 L667.4,229.8 L657.4,230.8 L652.2,244.9 L633.7,246.8 L619.1,233.5 L615.7,234.8 L614.4,228.5 L595.3,216.1 L595.7,209.3 L592.6,207.5 L595.4,205.8 L590.7,199.9 L593.2,196.6 L591.3,199.0 L590.2,195.1 L593.1,196.2 L593.9,191.6 L589.5,192.2 L592.1,190.6 L588.3,188.8 L586.5,180.2 L589.0,179.6 L586.2,180.5 L587.3,176.3 L585.5,178.4 L583.7,174.7 L586.0,174.0 L579.7,169.7 Z M553.9,234.9 L553.8,238.2 L553.9,234.9 Z M555.8,238.8 L560.3,240.1 L555.8,238.8 Z M566.2,243.4 L568.1,245.0 L566.2,243.4 Z M570.8,246.7 L572.5,249.6 L570.8,246.7 Z M571.9,209.1 L575.2,211.1 L571.9,209.1 Z M589.7,253.8 L592.2,254.4 L589.7,253.8 Z M594.8,209.8 L595.9,216.6 L594.8,209.8 Z M598.0,256.9 L605.4,262.1 L598.0,256.9 Z M604.5,242.2 L602.1,243.7 L604.5,242.2 Z M605.7,259.4 L607.9,261.9 L605.7,259.4 Z M607.7,88.7 L610.4,90.1 L607.7,88.7 Z M630.6,96.9 L636.6,101.5 L630.0,97.5 L620.5,97.4 L620.0,91.4 L616.7,95.1 L617.6,91.7 L613.6,87.9 L608.6,88.5 L619.1,85.0 L627.3,87.3 L631.3,91.1 L630.6,96.9 Z M613.5,92.0 L615.1,94.1 L613.5,92.0 Z M615.4,243.4 L614.1,241.7 L615.4,243.4 Z M620.4,239.5 L617.9,241.7 L620.4,239.5 Z M621.9,97.7 L624.8,99.0 L619.5,98.2 L621.9,97.7 Z M622.5,80.9 L626.2,84.9 L623.6,81.5 L620.0,83.8 L622.5,80.9 Z M624.9,99.6 L626.1,102.3 L624.9,99.6 Z M626.7,101.7 L628.4,98.0 L626.7,101.7 Z M629.4,252.5 L628.1,255.5 L629.4,252.5 Z M628.8,107.4 L631.6,109.6 L628.8,107.4 Z M632.2,89.0 L632.0,91.7 L632.2,89.0 Z M637.2,113.8 L632.7,109.8 L637.2,113.8 Z M637.2,112.1 L633.2,107.9 L639.8,112.8 L637.2,112.1 Z M635.1,102.8 L635.2,105.3 L635.1,102.8 Z M636.4,106.6 L636.3,108.9 L636.4,106.6 Z M637.2,100.9 L635.8,96.9 L637.2,100.9 Z M637.1,103.4 L639.0,98.3 L637.1,103.4 Z M637.2,107.2 L637.7,104.3 L644.0,105.2 L645.3,108.5 L646.5,106.4 L649.6,112.7 L651.5,110.1 L652.0,117.3 L648.2,118.7 L643.5,113.2 L651.4,114.5 L641.8,111.1 L641.3,114.9 L639.8,109.5 L643.3,108.8 L637.2,107.2 Z M641.3,103.7 L640.7,100.7 L641.3,103.7 Z M641.3,130.3 L642.4,132.2 L641.3,130.3 Z M670.6,125.6 L669.3,122.5 L670.0,126.1 L662.6,134.1 L660.8,130.2 L653.1,128.2 L655.4,126.3 L652.1,122.8 L650.3,127.5 L650.1,123.7 L649.0,126.1 L642.6,122.4 L641.8,116.3 L648.4,121.6 L646.0,118.5 L651.5,121.4 L655.5,117.4 L657.8,119.7 L655.0,122.4 L659.2,120.8 L657.0,122.7 L660.2,122.3 L659.3,118.8 L666.8,119.8 L670.6,125.6 Z M642.1,101.2 L644.6,100.6 L642.1,101.2 Z M645.7,95.5 L642.5,92.8 L645.7,95.5 Z M643.3,116.2 L644.8,118.2 L643.3,116.2 Z M646.8,258.0 L646.9,260.5 L646.8,258.0 Z M649.2,108.0 L646.7,108.4 L649.2,108.0 Z M659.8,109.8 L654.7,108.0 L648.1,96.4 L659.8,109.8 Z M654.0,116.9 L649.5,118.7 L654.0,116.9 Z M651.8,125.8 L651.2,123.0 L651.8,125.8 Z M655.7,114.6 L658.2,115.6 L655.7,114.6 Z M659.1,135.1 L661.7,136.4 L659.1,135.1 Z M668.5,130.8 L666.7,132.3 L668.5,130.8 Z M671.3,131.0 L670.2,138.7 L666.7,134.7 L670.1,135.3 L671.3,131.0 Z M667.0,134.9 L668.1,137.0 L667.0,134.9 Z M671.5,135.8 L672.0,138.0 L671.5,135.8 Z M679.5,143.1 L681.2,145.3 L673.3,138.5 L674.5,132.8 L686.7,143.3 L679.5,143.1 Z M688.5,150.5 L684.8,150.8 L688.2,158.4 L685.8,149.0 L682.3,148.5 L685.2,149.7 L684.1,146.4 L688.5,150.5 Z M687.1,144.7 L691.2,148.4 L688.0,149.1 L687.1,144.7 Z"}, "cav": {"name": "Ciego de Ávila", "d": "M551.5,126.0 L551.5,121.6 L543.6,116.3 L555.1,89.2 L560.9,89.8 L558.8,88.4 L568.3,89.5 L573.9,99.2 L575.9,91.0 L573.0,89.8 L575.5,90.2 L592.1,102.4 L600.3,102.2 L603.2,106.2 L601.7,102.2 L602.4,107.2 L604.6,104.7 L610.3,112.3 L622.3,114.1 L630.8,120.3 L622.6,128.6 L614.1,131.3 L624.0,143.7 L620.9,148.4 L615.7,148.8 L609.9,143.1 L607.3,151.1 L598.3,156.8 L596.2,163.1 L594.3,161.0 L581.2,168.9 L570.7,159.4 L548.6,163.5 L551.8,154.9 L546.4,152.6 L545.9,155.6 L539.7,156.6 L540.5,151.1 L537.3,148.5 L544.6,131.3 L549.3,132.1 L551.5,126.0 Z M510.5,208.7 L513.7,208.6 L510.5,208.7 Z M516.2,209.4 L513.9,207.7 L516.2,209.4 Z M516.4,207.3 L517.3,210.8 L516.4,207.3 Z M517.9,212.3 L520.4,213.8 L517.9,212.3 Z M523.2,212.7 L518.3,211.8 L523.2,212.7 Z M532.1,218.8 L529.8,218.8 L532.1,218.8 Z M530.1,217.2 L532.2,217.9 L530.1,217.2 Z M533.5,218.8 L540.2,225.9 L533.5,218.8 Z M541.4,227.0 L533.5,221.2 L541.4,227.0 Z M544.5,229.9 L543.0,227.6 L551.7,230.8 L551.8,233.5 L544.5,229.9 Z M556.3,76.3 L557.0,78.8 L556.3,76.3 Z M560.8,78.2 L561.9,80.2 L560.8,78.2 Z M562.5,78.4 L563.9,81.2 L562.5,78.4 Z M566.5,76.6 L566.9,78.8 L566.5,76.6 Z M570.0,75.2 L571.6,77.4 L570.0,75.2 Z M572.0,163.8 L577.4,167.3 L571.5,166.6 L572.0,163.8 Z M576.4,68.5 L580.3,72.8 L575.2,71.5 L576.4,68.5 Z M580.5,74.2 L575.0,79.5 L575.2,75.2 L580.5,74.2 Z M581.2,80.6 L586.4,82.4 L581.2,80.6 Z M582.1,75.8 L582.3,78.0 L582.1,75.8 Z M585.6,77.3 L583.4,75.4 L588.1,78.3 L603.5,74.6 L613.1,85.4 L610.2,82.9 L605.3,86.5 L601.1,82.1 L592.0,84.2 L581.2,79.9 L584.3,76.9 L587.8,78.7 L585.6,77.3 Z M589.4,98.6 L587.1,97.2 L589.4,98.6 Z M587.7,83.0 L589.9,84.4 L587.7,83.0 Z M588.6,84.3 L594.6,85.2 L588.6,84.3 Z M600.3,91.4 L598.0,91.9 L600.3,91.4 Z M608.3,101.7 L610.9,101.1 L608.2,105.1 L608.3,101.7 Z M621.5,111.7 L623.2,114.8 L621.5,111.7 Z"}, "vcl": {"name": "Villa Clara", "d": "M406.6,26.5 L413.2,34.1 L437.0,42.0 L448.0,36.9 L459.5,37.7 L457.8,43.4 L471.5,47.6 L475.2,53.2 L477.8,51.3 L487.0,56.8 L491.4,54.9 L502.5,74.8 L514.7,83.9 L511.9,86.6 L514.0,95.8 L521.0,98.9 L518.4,104.4 L509.2,102.1 L500.0,112.2 L480.9,106.0 L478.7,110.6 L482.5,117.8 L476.9,123.7 L478.6,126.8 L466.7,123.6 L462.1,129.6 L456.2,129.4 L450.9,113.7 L453.5,103.3 L446.1,96.8 L447.5,94.6 L439.3,93.7 L438.2,90.6 L440.6,88.8 L439.1,74.9 L434.5,71.7 L427.5,78.3 L421.1,71.2 L414.5,75.5 L410.2,67.5 L409.3,58.7 L412.3,56.2 L407.9,48.6 L401.9,51.8 L393.1,43.4 L396.3,40.7 L394.9,34.7 L405.8,34.5 L406.6,26.5 Z M426.2,19.2 L419.9,18.6 L426.2,19.2 Z M427.8,35.6 L429.8,37.9 L427.8,35.6 Z M429.5,35.0 L438.2,29.6 L440.0,33.8 L437.3,34.5 L441.1,36.9 L429.5,35.0 Z M431.9,19.9 L432.8,22.0 L431.9,19.9 Z M433.8,20.5 L436.6,19.6 L433.8,20.5 Z M438.9,30.7 L440.2,28.3 L444.2,30.1 L440.8,31.0 L443.6,34.3 L438.9,30.7 Z M444.5,27.3 L446.3,25.1 L445.6,30.1 L444.5,27.3 Z M448.1,35.0 L445.5,35.4 L448.1,35.0 Z M447.6,24.4 L447.0,27.2 L447.6,24.4 Z M451.0,32.4 L448.7,31.4 L451.0,32.4 Z M453.6,25.4 L455.7,30.6 L453.6,25.4 Z M458.2,29.1 L458.0,32.2 L458.2,29.1 Z M458.8,27.8 L461.2,29.2 L458.8,27.8 Z M459.3,29.3 L459.0,31.8 L459.3,29.3 Z M462.5,34.2 L464.8,35.5 L462.5,34.2 Z M465.1,37.6 L466.7,39.8 L465.1,37.6 Z M470.2,46.6 L470.5,44.0 L479.4,43.1 L470.2,46.6 Z M476.2,38.2 L473.8,35.2 L476.2,38.2 Z M477.5,38.5 L479.6,39.5 L477.5,38.5 Z M487.8,44.4 L484.9,45.7 L487.8,44.4 Z M486.8,47.9 L490.8,46.5 L486.8,47.9 Z M492.8,52.5 L495.1,52.5 L492.8,52.5 Z M495.3,50.7 L497.5,52.0 L495.3,50.7 Z M497.8,51.6 L504.2,56.7 L497.8,51.6 Z M504.4,65.4 L502.2,63.2 L504.4,65.4 Z M504.4,57.0 L507.7,59.3 L504.4,60.0 L504.4,57.0 Z M504.4,75.2 L507.0,74.9 L504.4,75.2 Z M508.0,58.9 L506.9,60.9 L508.0,58.9 Z M510.0,60.8 L520.5,68.1 L510.0,60.8 Z M511.1,64.8 L511.9,67.1 L511.1,64.8 Z M512.6,67.6 L514.6,69.5 L512.6,67.6 Z M529.0,70.4 L525.3,71.4 L529.0,70.4 Z M531.3,75.2 L527.9,75.8 L531.3,75.2 Z M529.9,66.7 L533.5,65.6 L529.9,66.7 Z M531.4,71.0 L533.7,69.7 L531.4,71.0 Z M534.9,74.4 L532.5,75.2 L534.9,74.4 Z M536.5,68.0 L533.0,67.9 L536.5,68.0 Z M536.6,74.0 L541.3,76.2 L536.6,74.0 Z M541.0,65.0 L538.9,66.1 L541.0,65.0 Z M546.9,64.6 L540.5,63.5 L552.2,65.3 L546.9,64.6 Z"}, "gtm": {"name": "Guantánamo", "d": "M868.9,273.1 L872.0,271.0 L881.5,276.6 L883.9,268.4 L890.3,267.5 L904.5,274.7 L902.7,269.3 L907.6,268.4 L917.2,275.3 L922.2,271.0 L922.2,264.7 L928.1,260.4 L940.6,269.2 L946.3,279.3 L957.0,285.5 L971.0,282.5 L979.3,293.4 L967.2,305.5 L919.5,307.8 L906.6,314.6 L904.4,319.4 L888.8,322.1 L888.1,319.6 L894.1,316.9 L890.3,314.7 L895.1,310.1 L893.1,306.5 L891.1,310.8 L887.0,310.2 L890.1,313.6 L887.4,314.7 L889.2,317.6 L883.3,319.1 L885.5,320.7 L871.0,323.3 L859.0,311.0 L858.9,305.5 L865.8,302.5 L860.2,295.2 L860.3,281.9 L868.9,273.1 Z"}, "pri": {"name": "Pinar del Río", "d": "M161.6,43.0 L159.4,53.2 L165.8,63.0 L174.6,60.7 L180.7,77.3 L187.6,80.8 L179.3,94.9 L168.8,94.1 L169.4,98.1 L163.8,101.8 L167.0,102.7 L152.2,110.0 L146.0,107.1 L144.9,100.1 L136.6,110.4 L135.0,108.0 L126.5,110.6 L125.5,107.6 L120.8,110.4 L116.6,108.3 L108.0,114.9 L105.6,111.2 L108.8,114.8 L106.7,122.2 L109.9,123.1 L106.2,132.5 L82.8,135.9 L66.6,147.9 L60.5,148.3 L65.9,137.5 L61.8,132.5 L45.2,135.8 L35.3,143.3 L22.3,140.2 L24.0,133.4 L32.1,136.0 L62.6,121.3 L66.1,125.0 L71.9,122.0 L75.9,126.3 L81.7,125.2 L82.7,118.9 L86.2,118.2 L78.2,123.2 L76.4,113.9 L70.7,112.8 L70.4,106.1 L68.0,106.6 L73.3,90.6 L80.1,81.4 L87.9,78.2 L86.6,72.8 L94.7,72.7 L98.4,65.6 L102.9,65.8 L105.0,61.6 L109.1,63.2 L118.5,55.9 L133.7,51.0 L137.6,52.6 L138.9,49.0 L145.1,49.5 L155.6,41.9 L159.5,45.3 L161.6,43.0 Z M160.3,130.7 L155.4,131.3 L160.3,130.7 Z M151.5,130.9 L148.2,130.8 L151.5,130.9 Z M149.5,43.2 L147.0,43.8 L149.5,43.2 Z M140.9,129.7 L147.1,129.9 L140.9,129.7 Z M125.8,50.3 L122.0,53.6 L125.8,50.3 Z M104.3,59.1 L101.1,62.3 L104.3,59.1 Z M77.6,78.0 L75.3,80.6 L77.6,78.0 Z M70.9,88.4 L66.8,88.3 L70.9,88.4 Z"}, "art": {"name": "Artemisa", "d": "M161.6,43.0 L175.1,33.1 L179.9,34.8 L177.3,36.4 L180.1,39.9 L183.7,33.0 L195.3,31.6 L195.4,36.8 L202.3,33.6 L197.3,33.5 L198.6,31.0 L213.5,30.0 L215.9,34.8 L216.6,30.3 L232.8,29.7 L239.6,25.7 L238.2,31.2 L240.3,35.1 L243.9,34.3 L245.5,39.6 L241.7,46.8 L244.5,60.4 L234.1,63.6 L216.1,60.3 L211.0,69.8 L184.4,80.1 L174.6,60.7 L165.8,63.0 L162.7,54.4 L159.9,54.1 L161.6,43.0 Z"}, "may": {"name": "Mayabeque", "d": "M244.8,38.2 L261.3,36.7 L265.8,32.9 L263.4,26.6 L274.2,27.4 L274.2,17.1 L276.8,15.6 L310.9,18.6 L312.2,26.7 L310.1,25.3 L305.2,35.1 L311.4,39.8 L310.0,47.6 L315.0,53.3 L312.6,57.1 L320.2,61.0 L318.2,67.8 L314.2,72.6 L294.6,62.6 L274.2,64.8 L256.4,60.8 L243.5,62.1 L241.7,46.8 L244.8,38.2 Z"}}};
+      var YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+      var AGING = {
+        pri: [20.8, 21.2, 21.6, 22.1, 22.5, 23.9, 25.0, 26.2],
+        art: [17.7, 18.0, 18.4, 19.0, 19.4, 20.9, 22.0, 23.2],
+        lha: [21.3, 21.6, 21.9, 22.5, 23.3, 25.2, 26.5, 28.1],
+        may: [20.0, 20.1, 20.4, 20.8, 21.3, 22.9, 24.1, 25.3],
+        mat: [20.1, 20.3, 20.6, 21.1, 21.8, 23.2, 24.5, 25.8],
+        vcl: [23.4, 23.7, 24.0, 24.5, 24.9, 26.6, 27.8, 29.1],
+        cfg: [19.9, 20.2, 20.6, 21.2, 21.8, 23.5, 24.9, 26.5],
+        ssp: [21.2, 21.4, 21.8, 22.3, 22.8, 24.2, 25.4, 26.6],
+        cav: [18.8, 19.1, 19.5, 20.0, 20.5, 21.8, 22.8, 24.0],
+        cam: [20.1, 20.4, 20.8, 21.4, 22.1, 23.8, 24.9, 26.5],
+        ltu: [19.4, 19.8, 20.3, 20.9, 21.4, 22.8, 23.8, 25.2],
+        hol: [19.9, 20.3, 20.8, 21.3, 21.7, 23.0, 24.1, 25.4],
+        gra: [18.8, 19.3, 19.8, 20.3, 20.6, 21.7, 22.6, 23.8],
+        stg: [18.7, 19.1, 19.5, 20.1, 20.4, 21.3, 22.2, 23.3],
+        gtm: [17.7, 18.1, 18.7, 19.2, 19.5, 20.4, 21.3, 22.5],
+        ijv: [18.1, 18.6, 19.1, 19.7, 20.4, 21.7, 22.6, 24.1]
+      };
+      var NATIONAL_2024 = 25.7;
+      var yearIdx = 7;
+      /* Posición fraccionaria del tiempo (0 = 2017 … 7 = 2024). El
+         deslizador y los clics la dejan en años enteros; el timelapse la
+         mueve de forma continua para interpolar entre un año y el
+         siguiente y que el paso de los años se vea fluido, sin saltos. */
+      var dispPos = 7;
+      var selected = "vcl";
+      /* Valor de una provincia en la posición fraccionaria actual:
+         interpolación lineal entre el año anterior y el siguiente.
+         Con esto, durante el timelapse las barras, las cifras y los
+         colores se mueven en cada fotograma en vez de saltar de año
+         en año: el movimiento deja de ser mínimo. */
+      function valAt(pid){
+        var arr = AGING[pid];
+        var i = Math.min(arr.length - 2, Math.floor(dispPos));
+        var t = Math.max(0, Math.min(1, dispPos - i));
+        return arr[i] + (arr[i + 1] - arr[i]) * t;
+      }
+      var svg = document.getElementById("mapSvg");
+      var NS = "http://www.w3.org/2000/svg";
+      var pathEls = {};
+
+      /* El color NO va por escalones: con cortes anchos (2,5–3 puntos) una
+         provincia subía 0,3–0,5 puntos al año y pasaba varios años sin
+         saltar de escalón, así que su dato cambiaba con el tiempo pero su
+         color no. Ahora el color se muestrea de forma continua sobre la
+         misma rampa de 5 tonos (los de --ramp1…--ramp5, en claro y en
+         oscuro): cada subida anual oscurece la provincia un poco, y el
+         cambio se ve año a año en las 16.
+         La escala va de 17 % (tono más pálido) a 28 % (tono más oscuro,
+         saturado): el 22 % ya cae en la mitad oscura de la rampa, que es
+         lo que acentúa los colores oscuros en el mapa. */
+      /* Dirección de la rampa, en claro Y en oscuro: el valor bajo
+         (menos población de 60+, juventud) toma el tono más CLARO y el
+         valor alto (más vejez) el más OSCURO. La rampa oscura anterior
+         iba al revés (oscuro→claro) y asignaba el tono claro a las
+         provincias más viejas; por eso va invertida aquí. */
+      var RAMP_LIGHT = [[233,206,107],[221,169,63],[194,112,62],[164,60,47],[71,44,59]];
+      var RAMP_DARK = [[235,203,150],[208,131,95],[176,106,59],[143,101,53],[102,65,79]];
+      var schemeMq = window.matchMedia("(prefers-color-scheme: dark)");
+      function rampPos(v){
+        var p = (v - 17) / (28 - 17);
+        return Math.max(0, Math.min(1, p));
+      }
+      function colorForValue(v){
+        var stops = schemeMq.matches ? RAMP_DARK : RAMP_LIGHT;
+        var pos = rampPos(v) * (stops.length - 1);
+        var i = Math.min(stops.length - 2, Math.floor(pos));
+        var t = pos - i;
+        var a = stops[i], b = stops[i + 1];
+        return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," +
+          Math.round(a[1] + (b[1] - a[1]) * t) + "," +
+          Math.round(a[2] + (b[2] - a[2]) * t) + ")";
+      }
+      /* Clase de respaldo, coherente con la escala continua (quintiles). */
+      function rampClass(v){
+        return "c" + Math.min(5, Math.floor(rampPos(v) * 5) + 1);
+      }
+      if (schemeMq.addEventListener) schemeMq.addEventListener("change", function(){ renderMap(); });
+      else if (schemeMq.addListener) schemeMq.addListener(function(){ renderMap(); });
+      Object.keys(PATHS.provinces).forEach(function(pid){
+        var p = document.createElementNS(NS, "path");
+        p.setAttribute("d", PATHS.provinces[pid].d);
+        p.setAttribute("tabindex", "0");
+        p.setAttribute("role", "button");
+        p.setAttribute("aria-label", PATHS.provinces[pid].name);
+        var t = document.createElementNS(NS, "title");
+        t.textContent = PATHS.provinces[pid].name;
+        p.appendChild(t);
+        p.addEventListener("click", function(){ selectProv(pid); });
+        p.addEventListener("keydown", function(ev){
+          if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); selectProv(pid); }
+        });
+        svg.appendChild(p);
+        pathEls[pid] = p;
+      });
+
+      var barsEl = document.getElementById("bars");
+      var barEls = {};
+      Object.keys(AGING).forEach(function(pid){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "bar-row";
+        b.innerHTML = '<span class="nm"></span><span class="track"><span class="fill" style="display:block"></span></span><span class="val"></span>';
+        b.querySelector(".nm").textContent = PATHS.provinces[pid].name;
+        b.addEventListener("click", function(){ selectProv(pid); });
+        barsEl.appendChild(b);
+        barEls[pid] = b;
+      });
+
+      var detail = document.getElementById("provDetail");
+      function rankOf(pid){
+        var vals = Object.keys(AGING).map(function(k){ return { k: k, v: valAt(k) }; });
+        vals.sort(function(a, b){ return b.v - a.v; });
+        for (var i = 0; i < vals.length; i++) if (vals[i].k === pid) return i + 1;
+        return 16;
+      }
+      function updateDetail(){
+        var name = PATHS.provinces[selected].name;
+        var v = valAt(selected);
+        var year = YEARS[Math.round(dispPos)];
+        var v2017 = AGING[selected][0];
+        var diff = v - v2017;
+        var oneIn = fmtDec(100 / v, 1);
+        var html = "<h3>" + name + "</h3>" +
+          '<div class="big">' + fmtDec(v, 1) + '&nbsp;% <small>de su población tiene 60 años o más en ' + year + "</small></div>" +
+          "<dl>" +
+          "<dt>Equivale a</dt><dd>1 de cada " + oneIn + " personas</dd>" +
+          "<dt>En 2017 era</dt><dd>" + fmtDec(v2017, 1) + "&nbsp;%</dd>" +
+          "<dt>Cambio 2017 → " + year + "</dt><dd>+" + fmtDec(diff, 1) + " puntos</dd>" +
+          "<dt>Lugar entre las 16 provincias</dt><dd>" + rankOf(selected) + ".º</dd>" +
+          "</dl>";
+        if (year === 2024){
+          if (v > NATIONAL_2024) html += '<p style="margin:14px 0 0;font-size:.98rem">Está <strong>por encima</strong> de la media nacional (25,7&nbsp;%).</p>';
+          else if (v < NATIONAL_2024) html += '<p style="margin:14px 0 0;font-size:.98rem">Está <strong>por debajo</strong> de la media nacional (25,7&nbsp;%), pero sube como todas.</p>';
+          else html += '<p style="margin:14px 0 0;font-size:.98rem">Coincide con la media nacional (25,7&nbsp;%).</p>';
+        }
+        detail.innerHTML = html;
+      }
+      var lastOrderKey = "";
+      function renderMap(){
+        var year = YEARS[Math.round(dispPos)];
+        document.getElementById("yearBig").textContent = year;
+        Object.keys(AGING).forEach(function(pid){
+          var v = valAt(pid);
+          var rc = rampClass(v);
+          pathEls[pid].setAttribute("class", rc + (pid === selected ? " sel" : ""));
+          /* Color continuo en línea, calculado del valor interpolado
+             del momento: durante el timelapse cambia en cada fotograma,
+             junto con las barras y las cifras. */
+          pathEls[pid].style.fill = colorForValue(v);
+          pathEls[pid].setAttribute("aria-label", PATHS.provinces[pid].name + ": " + fmtDec(v, 1) + " % de población de 60 años o más en " + year);
+        });
+        var order = Object.keys(AGING).slice().sort(function(a, b){ return valAt(b) - valAt(a); });
+        /* Reordenar el ranking en cada fotograma haría parpadear la
+           lista: los renglones solo se reinsertan cuando el orden
+           cambia de verdad; el resto del tiempo solo crecen las barras
+           y cuentan las cifras. */
+        var orderKey = order.join(",");
+        var reordered = orderKey !== lastOrderKey;
+        lastOrderKey = orderKey;
+        order.forEach(function(pid){
+          var b = barEls[pid];
+          var v = valAt(pid);
+          b.querySelector(".fill").style.width = (v / 32 * 100) + "%";
+          /* La barra del ranking lleva el mismo color continuo que su
+             provincia en el mapa, y también se mueve con el tiempo. */
+          b.querySelector(".fill").style.background = colorForValue(v);
+          b.querySelector(".val").textContent = fmtDec(v, 1) + " %";
+          b.classList.toggle("sel", pid === selected);
+          if (reordered) barsEl.appendChild(b);
+        });
+        updateDetail();
+      }
+      function selectProv(pid){
+        selected = pid;
+        renderMap();
+      }
+      var yearRange = document.getElementById("yearRange");
+      yearRange.addEventListener("input", function(){
+        stopPlay();
+        yearIdx = parseInt(yearRange.value, 10) - 2017;
+        dispPos = yearIdx;
+        renderMap();
+      });
+
+      /* ---------- Timelapse: los años pasan en movimiento continuo ----------
+         Antes el reproductor saltaba de año en año con un temporizador:
+         cada 950 ms todo cambiaba de golpe y entre salto y salto no se
+         movía nada («la movilidad es mínima»). Ahora un bucle de
+         requestAnimationFrame avanza la posición fraccionaria del
+         tiempo a ritmo constante (≈1,15 s por año, unos 8 s de 2017 a
+         2024) y en cada fotograma se repinta todo interpolado: las
+         barras crecen sin parar, las cifras cuentan, el deslizador
+         acompaña y el color acompaña al movimiento. Al pausar, la
+         posición se redondea al año más cercano para que el deslizador
+         y el resto queden en un año entero. Con movimiento reducido se
+         mantiene el paso discreto de año en año, más lento. */
+      var playTimer = null;
+      var playRaf = null;
+      var playStartTs = null;
+      var playFromPos = 0;
+      var MS_PER_YEAR = 1150;
+      var playBtn = document.getElementById("playBtn");
+      var mapCard = document.querySelector("#mapa .card");
+      function stopPlay(){
+        if (playTimer){ clearInterval(playTimer); playTimer = null; }
+        if (playRaf){ cancelAnimationFrame(playRaf); playRaf = null; }
+        playStartTs = null;
+        if (mapCard) mapCard.classList.remove("playing");
+        playBtn.textContent = "▶ Ver los años pasar";
+      }
+      function snapToYear(yi){
+        yearIdx = yi;
+        dispPos = yi;
+        yearRange.value = YEARS[yi];
+        renderMap();
+      }
+      function playFrame(ts){
+        if (!playStartTs) playStartTs = ts;
+        dispPos = Math.min(7, playFromPos + (ts - playStartTs) / MS_PER_YEAR);
+        yearIdx = Math.round(dispPos);
+        yearRange.value = YEARS[yearIdx];
+        renderMap();
+        if (dispPos >= 7){ stopPlay(); snapToYear(7); return; }
+        playRaf = requestAnimationFrame(playFrame);
+      }
+      playBtn.addEventListener("click", function(){
+        if (playTimer || playRaf){ stopPlay(); snapToYear(Math.round(dispPos)); return; }
+        if (dispPos >= 7){ yearIdx = 0; dispPos = 0; yearRange.value = 2017; renderMap(); }
+        playBtn.textContent = "⏸ Pausar";
+        if (reduced){
+          playTimer = setInterval(function(){
+            if (yearIdx >= 7){ stopPlay(); return; }
+            snapToYear(yearIdx + 1);
+          }, 1600);
+          return;
+        }
+        if (mapCard) mapCard.classList.add("playing");
+        playFromPos = dispPos;
+        playStartTs = null;
+        playRaf = requestAnimationFrame(playFrame);
+      });
+      renderMap();
+
+      /* ---------- EL RELOJ QUE SE FRENA: barra controlable ---------- */
+      (function(){
+        var gauge = document.getElementById("gauge");
+        var fill = document.getElementById("gaugeFill");
+        var dot = document.getElementById("gaugeDot");
+        var lab = document.getElementById("gaugeLab");
+        var readout = document.getElementById("gaugeReadout");
+        var resetBtn = document.getElementById("gaugeReset");
+        if (!gauge || !dot) return;
+        var REAL = 1.29, val = REAL;
+        /* Color de la barra según la paleta de la historia (ciruela,
+           terracota, crema y el verde de los nacimientos):
+           hacia atrás el color se apaga —más pocho, terracota lavado
+           hacia el crema ciruela—; al acercarse al reemplazo (2,1)
+           vira al verde y pasado ese punto se hace más verde. */
+        var darkMq = window.matchMedia("(prefers-color-scheme: dark)");
+        var STOPS_LIGHT = [
+          { v: 0,    c: [216, 200, 190] },
+          { v: 0.7,  c: [198, 145, 128] },
+          { v: 1.29, c: [164, 60, 47] },
+          { v: 1.75, c: [133, 84, 46] },
+          { v: 2.1,  c: [97, 120, 52] },
+          { v: 3,    c: [63, 85, 34] }
+        ];
+        var STOPS_DARK = [
+          { v: 0,    c: [122, 95, 107] },
+          { v: 0.7,  c: [178, 115, 102] },
+          { v: 1.29, c: [229, 138, 115] },
+          { v: 1.75, c: [205, 155, 84] },
+          { v: 2.1,  c: [185, 201, 94] },
+          { v: 3,    c: [214, 232, 122] }
+        ];
+        function gaugeColor(v){
+          var stops = darkMq.matches ? STOPS_DARK : STOPS_LIGHT;
+          var a = stops[0], b = stops[stops.length - 1];
+          for (var i = 0; i < stops.length - 1; i++){
+            if (v >= stops[i].v && v <= stops[i + 1].v){ a = stops[i]; b = stops[i + 1]; break; }
+          }
+          var t = b.v === a.v ? 0 : (v - a.v) / (b.v - a.v);
+          t = Math.max(0, Math.min(1, t));
+          var r = Math.round(a.c[0] + (b.c[0] - a.c[0]) * t);
+          var g = Math.round(a.c[1] + (b.c[1] - a.c[1]) * t);
+          var bl = Math.round(a.c[2] + (b.c[2] - a.c[2]) * t);
+          return "rgb(" + r + "," + g + "," + bl + ")";
+        }
+        if (darkMq.addEventListener) darkMq.addEventListener("change", function(){ renderGauge(); });
+        else if (darkMq.addListener) darkMq.addListener(function(){ renderGauge(); });
+        function renderGauge(){
+          var pct = val / 3 * 100;
+          gauge.style.setProperty("--gauge-cur", gaugeColor(val));
+          fill.style.width = pct + "%";
+          dot.style.left = pct + "%";
+          lab.style.left = pct + "%";
+          lab.textContent = (Math.abs(val - REAL) < 0.005 ? "2024: " : "") + fmtDec(val, 2);
+          dot.setAttribute("aria-valuenow", val.toFixed(2));
+          dot.setAttribute("aria-valuetext", fmtDec(val, 2) + " hijos por mujer");
+          var manual = Math.abs(val - REAL) >= 0.005;
+          resetBtn.hidden = !manual;
+          if (!manual){ readout.textContent = ""; }
+          else if (val < 2.1){ readout.textContent = "Con " + fmtDec(val, 2) + " hijos por mujer seguiría por debajo del reemplazo (2,1): faltarían " + fmtDec(2.1 - val, 2) + " para alcanzarlo."; }
+          else if (val > 2.1){ readout.textContent = "Con " + fmtDec(val, 2) + " hijos por mujer estaría por encima del reemplazo (2,1): la población podría relevarse a sí misma."; }
+          else { readout.textContent = "Justo en el nivel de reemplazo (2,1): cada generación relevaría a la anterior."; }
+        }
+        function setFromClientX(x){
+          var r = gauge.getBoundingClientRect();
+          var p = Math.max(0, Math.min(1, (x - r.left) / r.width));
+          val = Math.round(p * 3 * 20) / 20;
+          renderGauge();
+        }
+        var dragging = false;
+        dot.addEventListener("pointerdown", function(ev){
+          ev.preventDefault(); dragging = true;
+          try { dot.setPointerCapture(ev.pointerId); } catch (e) {}
+          dot.style.cursor = "grabbing"; setFromClientX(ev.clientX);
+        });
+        dot.addEventListener("pointermove", function(ev){ if (dragging) setFromClientX(ev.clientX); });
+        function endDrag(){ dragging = false; dot.style.cursor = "grab"; }
+        dot.addEventListener("pointerup", endDrag);
+        dot.addEventListener("pointercancel", endDrag);
+        gauge.addEventListener("pointerdown", function(ev){ if (ev.target !== dot) setFromClientX(ev.clientX); });
+        dot.addEventListener("keydown", function(ev){
+          var d = 0;
+          if (ev.key === "ArrowRight" || ev.key === "ArrowUp") d = 0.05;
+          else if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") d = -0.05;
+          else return;
+          ev.preventDefault();
+          val = Math.max(0, Math.min(3, Math.round((val + d) * 20) / 20));
+          renderGauge();
+        });
+        resetBtn.addEventListener("click", function(){ val = REAL; renderGauge(); dot.focus(); });
+        renderGauge();
+      })();
+
+      /* ---------- CALCULADORA FAMILIAR ---------- */
+      var fam = { total: 6, mayores: 2, menores: 1 };
+      var inTotal = document.getElementById("inTotal");
+      var inMayores = document.getElementById("inMayores");
+      var inMenores = document.getElementById("inMenores");
+      var calcErr = document.getElementById("calcErr");
+      var calcMsg = document.getElementById("calcMsg");
+      var stepBtns = document.querySelectorAll("[data-step]");
+
+      function renderCalc(){
+        inTotal.textContent = fam.total;
+        inMayores.textContent = fam.mayores;
+        inMenores.textContent = fam.menores;
+        var working = fam.total - fam.mayores - fam.menores;
+        var pct = fam.total > 0 ? fam.mayores / fam.total * 100 : 0;
+        document.getElementById("outPct").innerHTML = fmtDec(pct, 1) + "&nbsp;%";
+        var outCuida = document.getElementById("outCuida");
+        var outDep = document.getElementById("outDep");
+        if (fam.mayores > 0) outCuida.textContent = fmtDec(working / fam.mayores, 1);
+        else outCuida.textContent = "—";
+        if (working > 0) outDep.textContent = fmtInt((fam.mayores + fam.menores) / working * 1000);
+        else outDep.textContent = "—";
+
+        var msg = "";
+        if (fam.mayores === 0){
+          msg = "En tu familia todavía no hay nadie mayor de 60 años: la señal del país aún no llega a tu puerta. <strong>Llegará</strong>: la pregunta de la historia es quién estará en edad de trabajar para acompañarlos.";
+        } else if (working === 0){
+          msg = "En tu familia no queda nadie entre 15 y 59 años: todas las personas son mayores o menores. Es <strong>el extremo de la señal</strong> que el país lleva dando desde 1978, concentrado en una sola casa.";
+        } else {
+          var comp;
+          if (pct > 25.75) comp = "Tu familia envejece <strong>por encima del país</strong>: " + fmtDec(pct, 1) + " % frente al 25,7 % nacional.";
+          else if (pct < 25.65) comp = "Tu familia está <strong>por debajo de la media nacional</strong> (25,7 % de mayores), pero la tendencia del país también la alcanza: cada año, la proporción crece en las 16 provincias.";
+          else comp = "Tu familia es <strong>un retrato exacto del país</strong>: la misma proporción de personas mayores que la media nacional (25,7 %).";
+          msg = comp + " Hay <strong>" + fmtDec(working / fam.mayores, 1) + " personas en edad de trabajar por cada persona mayor</strong>: sobre ellas recae, hoy o mañana, la pregunta con la que cierra la historia: ¿quién los cuida o los cuidará?";
+        }
+        calcMsg.innerHTML = msg;
+
+        calcErr.textContent = (fam.mayores + fam.menores >= fam.total && fam.total > 1)
+          ? "Los mayores y los menores ya suman (casi) toda tu familia: ajusta los números si falta contar a alguien entre 15 y 59 años."
+          : "";
+        stepBtns.forEach(function(b){
+          var parts = b.getAttribute("data-step").split(",");
+          var key = parts[0], delta = parseInt(parts[1], 10);
+          var dis = false;
+          if (key === "total" && delta < 0 && fam.total <= Math.max(1, fam.mayores + fam.menores)) dis = true;
+          if (key === "total" && delta > 0 && fam.total >= 60) dis = true;
+          if (key === "mayores" && delta < 0 && fam.mayores <= 0) dis = true;
+          if (key === "mayores" && delta > 0 && fam.mayores + fam.menores >= fam.total) dis = true;
+          if (key === "menores" && delta < 0 && fam.menores <= 0) dis = true;
+          if (key === "menores" && delta > 0 && fam.mayores + fam.menores >= fam.total) dis = true;
+          b.disabled = dis;
+        });
+      }
+      stepBtns.forEach(function(b){
+        b.addEventListener("click", function(){
+          var parts = b.getAttribute("data-step").split(",");
+          var key = parts[0], delta = parseInt(parts[1], 10);
+          fam[key] += delta;
+          if (fam.total < 1) fam.total = 1;
+          if (fam.mayores < 0) fam.mayores = 0;
+          if (fam.menores < 0) fam.menores = 0;
+          renderCalc();
+        });
+      });
+      renderCalc();
+    })();
+    </script>
+  </body>
+</html>
